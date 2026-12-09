@@ -1,5 +1,7 @@
 # Shonwor H. — Web, SaaS & Automation Developer
 
+### 👉 [View the full interactive portfolio (44 projects)](https://shawonkhan529-ux.github.io/portfolio/)
+
 Web and software developer from Bangladesh. I have spent 8 years in-house at **Saffat IT Firm**, an IT company serving US and international clients. I design and build SaaS web apps, admin dashboards, Chrome extensions, AI tools, automation systems and business websites, covering both the UI/UX design and the code.
 
 > **Ownership note:** I am the developer of the projects below. The company products (Truzelo, ColorVix, ClipsEdit, Pixret, Vexovix and others) belong to Saffat IT Firm and its brands, not to me. This repository is a portfolio of my work. It does not contain their private source code.

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shonwor H. — Web, SaaS & Automation Developer · Portfolio</title>
+<meta name="description" content="44 projects developed by Shonwor H.: live SaaS products, admin dashboards, Chrome extensions, AI & automation tools and business websites.">
+<meta property="og:title" content="Shonwor H. — Developer Portfolio (44 projects)">
+<meta property="og:description" content="Live SaaS products, dashboards, Chrome extensions, AI tools and websites.">
+<meta property="og:image" content="img/truzelo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--panel:#0e121b;--panel2:#131926;--line:#1f2736;--text:#e8ecf4;--mut:#8a94a8;--acc:#6ee7b7;--acc2:#7fb2ff;--live:#34d399;--dev:#fbbf24}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.glow{position:fixed;inset:-20% -10% auto;height:620px;background:radial-gradient(600px 300px at 20% 30%,rgba(110,231,183,.13),transparent 70%),radial-gradient(520px 300px at 80% 10%,rgba(127,178,255,.12),transparent 70%);pointer-events:none;z-index:0}
+header,main,footer{position:relative;z-index:1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:18px}.logo span{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s}
+.btn.pri{background:var(--acc);color:#04130d}.btn.pri:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(110,231,183,.25)}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}.btn.ghost:hover{border-color:var(--acc)}
+.hero{padding:70px 0 40px}
+.kick{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:16px 0 18px;max-width:900px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:18px;max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:44px}
+.stat{background:var(--panel);padding:22px 24px}.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--mut);font-size:13px}
+.note{margin-top:22px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);color:var(--mut);font-size:13.5px}
+.note b{color:var(--text)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mut);background:var(--panel)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(7,9,15,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 0;margin-top:40px}
+.bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.f{cursor:pointer;font:600 13px Inter;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);transition:.15s}
+.f:hover{color:var(--text)}.f.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.f i{font-style:normal;opacity:.6;margin-left:4px}
+.search{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 16px;font:14px Inter;width:240px;outline:none}
+.search:focus{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;padding:34px 0 80px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#2c3850;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.thumb{aspect-ratio:16/10;background:var(--panel2);position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:.5s}
+.card:hover .thumb img{transform:scale(1.03)}
+.tile{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:var(--g)}
+.tile .ic{font-size:40px;margin-bottom:auto}
+.tile .tn{font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+.tile .tt{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:6px}
+.badge{position:absolute;top:12px;left:12px;font:600 11px Inter;padding:5px 10px;border-radius:999px;background:rgba(7,9,15,.8);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:6px}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mut)}
+.badge.live:before{background:var(--live);box-shadow:0 0 0 3px rgba(52,211,153,.2)}
+.badge.dev:before{background:var(--dev)}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.cat{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2)}
+.card h3{font-size:18px;letter-spacing:-.01em;margin:6px 0 8px;line-height:1.3}
+.card p{color:var(--mut);font-size:14px;flex:1}
+.role{font-size:12.5px;color:var(--text);margin-top:12px;opacity:.85}.role span{color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:6px;background:var(--panel2);color:#aab4c8;border:1px solid var(--line)}
+.go{margin-top:14px;font-weight:600;font-size:13.5px;color:var(--acc);display:inline-flex;gap:6px;align-items:center}
+.go:hover{text-decoration:underline}
+.empty{color:var(--mut);padding:60px 0;text-align:center;display:none}
+footer{border-top:1px solid var(--line);padding:50px 0 60px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{font-size:32px;letter-spacing:-.03em}
+.small{color:var(--mut);font-size:13px;margin-top:26px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.search{width:100%}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header class="wrap">
+  <nav>
+    <div class="logo">Shonwor<span>.</span>H</div>
+    <a class="btn pri" href="https://www.upwork.com/freelancers/~01929d58418045b742" target="_blank" rel="noopener">Hire me on Upwork →</a>
+  </nav>
+  <section class="hero">
+    <div class="kick">Web · SaaS · Automation Developer</div>
+    <h1>I design and build <em>software that runs real businesses.</em></h1>
+    <p class="lead">I have worked 8 years in-house at Saffat IT Firm, an IT company that serves US and international clients. I handle both the UI/UX design and the code: SaaS platforms, admin dashboards, Chrome extensions, AI tools, automation and business websites.</p>
+    <div class="stats">
+      <div class="stat"><b id="sTotal">44</b><span>projects developed</span></div>
+      <div class="stat"><b id="sLive">8</b><span>live products &amp; sites</span></div>
+      <div class="stat"><b id="sExt">11</b><span>Chrome extensions</span></div>
+      <div class="stat"><b>8 yrs</b><span>in-house developer</span></div>
+    </div>
+    <div class="note"><b>Ownership note:</b> I am the developer of these projects. The company products and websites (Truzelo, Fixora, ColorVix, ClipsEdit, Pixret, Vexovix, Saffat IT) belong to Saffat IT Firm and its brands. The UI kits and website templates are my own designs.</div>
+    <div class="stack">
+      <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">PHP 8</span><span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">Tailwind CSS</span><span class="chip">Flutter</span><span class="chip">Python</span><span class="chip">n8n</span><span class="chip">Docker / Dokploy</span><span class="chip">Cloudflare</span><span class="chip">Chrome Extensions MV3</span><span class="chip">WordPress / Elementor</span><span class="chip">OpenAI / Gemini</span>
+    </div>
+  </section>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="filters" id="filters"></div>
+    <input class="search" id="q" placeholder="Search projects…" aria-label="Search projects">
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">No projects match your search.</div>
+</main>
+
+<footer class="wrap">
+  <div class="cta">
+    <h2>Have a project in mind?</h2>
+    <a class="btn pri" href="https://www.upwork.com/freelancers/~01929d58418045b742" target="_blank" rel="noopener">Send me the details on Upwork →</a>
+  </div>
+  <p class="small">© 2026 Shonwor H. Company products shown here belong to Saffat IT Firm and its brands. Screenshots are taken from the live products or from my own builds.</p>
+</footer>
+
+<script>
+const P=[
+// ---- Live products
+{c:"Live products",s:"live",n:"Truzelo",img:"truzelo",d:"Email verification SaaS: single and bulk verification, list cleaning, email finder, domain health (SPF, DKIM, DMARC, blacklists), user accounts, credits and plans, admin panel, Chrome extension and API connector. Self-hosted on a VPS behind Cloudflare.",r:"Full-stack developer & UI designer",t:["Node.js","SaaS","Docker","Cloudflare"],u:"https://truzelo.com"},
+{c:"Live products",s:"live",n:"Fixora: One-Click SEO Fix SaaS",img:"fixora",d:"Audits a website for SEO, speed, security and AI-search issues, writes the fixes into the real page, then re-checks the live site and shows before and after. Includes a WordPress plugin and a Chrome extension.",r:"Full-stack developer & UI designer",t:["SaaS","PostgreSQL","Docker","AI"],u:"https://softsell.tech"},
+{c:"Live products",s:"live",n:"ColorVix Photo Audit Studio",img:"photochecker",d:"AI product-photo checker for e-commerce sellers: 25+ checks for Amazon, Etsy and Shopify, one-click fixes, AI background removal on a VPS, bulk audits, store scan, reports and an infographic maker.",r:"Full-stack developer & UI designer",t:["Web App","AI","Image Processing"],u:"https://colorvix.com/photo-checker/"},
+{c:"Live products",s:"live",n:"ClipsEdit Video Checker",img:"videochecker",d:"In-browser video scoring for Reels, TikTok and Shorts: hook, pacing, captions, safe zone and sound, with one-click fixes. Videos are never uploaded. Installable as an app (PWA).",r:"Front-end developer & UI designer",t:["JavaScript","PWA","Video"],u:"https://clipsedit.com/video-checker/"},
+// ---- SaaS & web apps
+{c:"SaaS & web apps",s:"dev",n:"SAFFAT CRM & AI Lead Manager Pro",d:"Multi-tenant AI CRM: lead pipeline, role-based access, team workspaces, AI lead scoring and reporting. Built as a React web app, a Flutter mobile app and a NestJS API.",r:"Full-stack developer",t:["React","Flutter","NestJS"],ic:"📇",g:"linear-gradient(135deg,#1e3a8a,#0f172a)"},
+{c:"SaaS & web apps",s:"built",n:"SAFFAT AI Sales Platform",d:"AI B2B lead discovery, opportunity scoring, outreach and CRM platform for the company's four services.",r:"Full-stack developer",t:["AI","Node.js","CRM"],ic:"🧠",g:"linear-gradient(135deg,#4c1d95,#0f172a)"},
+{c:"SaaS & web apps",s:"built",n:"SAFFAT Attendance",d:"Offline-first employee attendance PWA with check-in and check-out, staff management and admin reports. Used daily by the company team.",r:"Full-stack developer",t:["PHP 8","MySQL","PWA"],ic:"🕒",g:"linear-gradient(135deg,#065f46,#0f172a)"},
+{c:"SaaS & web apps",s:"built",n:"OmniTools",d:"A website of free online tools that run fully in the browser, built as an installable PWA.",r:"Front-end developer",t:["React","Vite","Tailwind"],ic:"🧰",g:"linear-gradient(135deg,#9a3412,#0f172a)"},
+{c:"SaaS & web apps",s:"built",n:"DAK DIO (ডাক দিও)",d:"On-demand service marketplace for Bangladesh, planned and built in phases.",r:"Full-stack developer",t:["Marketplace","Web App"],ic:"🛠️",g:"linear-gradient(135deg,#be123c,#0f172a)"},
+{c:"SaaS & web apps",s:"built",n:"Bornomart",d:"Multi-category e-commerce store for gadgets, electronics and lifestyle products.",r:"Developer",t:["E-commerce"],ic:"🛒",g:"linear-gradient(135deg,#0e7490,#0f172a)"},
+{c:"SaaS & web apps",s:"built",n:"AI PC Assistant",d:"ChatGPT-style web app that controls a Windows PC through Gemini and a local Python agent.",r:"Developer",t:["Python","Gemini","Web App"],ic:"🤖",g:"linear-gradient(135deg,#334155,#0f172a)"},
+{c:"SaaS & web apps",s:"built",n:"The Last Person on Earth",d:"Browser survival and exploration simulation game with AI-driven world behaviour.",r:"Developer",t:["JavaScript","Game"],ic:"🌍",g:"linear-gradient(135deg,#166534,#0f172a)"},
+// ---- Chrome extensions
+{c:"Chrome extensions",s:"built",n:"LeadRadar Pro",img:"leadradar",d:"Lead-generation extension with a full lead dashboard: pipeline stages, filters, quality scoring and CSV export.",r:"Developer & UI designer",t:["Manifest V3","JavaScript"]},
+{c:"Chrome extensions",s:"built",n:"G-Search / G-Maps / G-Sheet Auto Scraper Pro",d:"A family of lead scrapers for Google Search, Google Maps and Google Sheets, with filtering, enrichment and CSV export.",r:"Developer",t:["Manifest V3","Scraping"],ic:"🗺️",g:"linear-gradient(135deg,#1d4ed8,#0f172a)"},
+{c:"Chrome extensions",s:"built",n:"SAFFAT IT Lead Collect",img:"saffatlead",d:"Finds verified buyer leads from Fiverr reviews and delivery thumbnails, extracts emails and drafts AI pitches.",r:"Developer",t:["Manifest V3","AI"]},
+{c:"Chrome extensions",s:"built",n:"Gmail Lead Checker",img:"gmail",d:"Detects B2B service opportunities on the visible Gmail page, works offline, with an optional Gemini analysis.",r:"Developer & UI designer",t:["Manifest V3","Gemini"]},
+{c:"Chrome extensions",s:"built",n:"Freelancer Toolkit",img:"freelancer",d:"Side-panel toolkit for freelancers with ready proposal and follow-up templates in Bangla and English.",r:"Developer",t:["Manifest V3","Side panel"]},
+{c:"Chrome extensions",s:"built",n:"ProposalScore",img:"proposalscore",d:"Side-panel extension that scores freelance proposals, cover letters and profiles as you type.",r:"Developer & UI designer",t:["Manifest V3","Side panel"]},
+{c:"Chrome extensions",s:"built",n:"Truzelo Email Checker Extension",img:"truzeloext",d:"Companion extension for Truzelo that verifies emails from any page using the user's API key.",r:"Developer",t:["Manifest V3","API"]},
+{c:"Chrome extensions",s:"built",n:"VEXOVIX AI Client Finder",d:"Finds business leads, audits their websites and drafts personalised outreach.",r:"Developer",t:["Manifest V3","AI"],ic:"🔎",g:"linear-gradient(135deg,#7c3aed,#0f172a)"},
+{c:"Chrome extensions",s:"built",n:"ClipsEdit Lead Finder",d:"Finds and scores leads for a video-editing agency.",r:"Developer",t:["Manifest V3"],ic:"🎯",g:"linear-gradient(135deg,#b45309,#0f172a)"},
+{c:"Chrome extensions",s:"built",n:"Web Problem Solver Pro",d:"Select text to solve, form autofill and screenshot AI, backed by a secure AI server.",r:"Developer",t:["Manifest V3","AI"],ic:"💡",g:"linear-gradient(135deg,#0f766e,#0f172a)"},
+{c:"Chrome extensions",s:"built",n:"Memora / MemeForge Pro",d:"Meme and photo editor extension with templates and quick export.",r:"Developer",t:["Manifest V3","Canvas"],ic:"🎨",g:"linear-gradient(135deg,#db2777,#0f172a)"},
+// ---- Automation & desktop
+{c:"AI & automation",s:"built",n:"n8n Cold Email System",d:"Lead sourcing, email verification, personalised cold email sequences and reply tracking for two service brands.",r:"Automation developer",t:["n8n","AI","Email"],ic:"⚙️",g:"linear-gradient(135deg,#ea580c,#0f172a)"},
+{c:"AI & automation",s:"built",n:"SAFFAT AI Video Operator",d:"AI video-editing operator for Adobe Premiere Pro, built as a desktop app plus a UXP plugin.",r:"Developer",t:["Premiere UXP","Desktop","AI"],ic:"🎬",g:"linear-gradient(135deg,#6d28d9,#0f172a)"},
+{c:"AI & automation",s:"built",n:"Windows Video Editor",d:"Lightweight, offline-capable desktop app for automated video editing with style analysis.",r:"Developer",t:["Desktop","Video"],ic:"🖥️",g:"linear-gradient(135deg,#1e40af,#0f172a)"},
+{c:"AI & automation",s:"built",n:"Lead Hunter",d:"HTML lead search tool for B2B lead discovery.",r:"Developer",t:["JavaScript"],ic:"🏹",g:"linear-gradient(135deg,#047857,#0f172a)"},
+{c:"AI & automation",s:"built",n:"Jewelry QC Checker",d:"Python quality-control tool that checks edited jewelry photos against client rules before delivery.",r:"Developer",t:["Python","Image QC"],ic:"💍",g:"linear-gradient(135deg,#a16207,#0f172a)"},
+{c:"AI & automation",s:"built",n:"Freelancer Toolkit Pro (digital product)",img:"ftpro",d:"A complete freelancer kit sold as a digital product, with a sales page, portfolio templates and a marketing kit, in Bangla and English.",r:"Designer & developer",t:["HTML","Digital product"]},
+// ---- Websites
+{c:"Websites",s:"live",n:"Vexovix: Theme Store & Studio",img:"vexovix",d:"Agency website and digital product marketplace for WordPress themes, plugins and UI kits.",r:"Web developer & designer",t:["Web Design","Marketplace"],u:"https://vexovix.com"},
+{c:"Websites",s:"live",n:"ColorVix Website",img:"colorvix",d:"Photo-editing agency website with service sliders, pricing and free-trial funnel, plus performance optimisation.",r:"Web developer & designer",t:["Web Design","Performance"],u:"https://colorvix.com"},
+{c:"Websites",s:"live",n:"ClipsEdit Website",img:"clipsedit",d:"Video-editing agency website with a full-screen video hero, services, gallery and pricing.",r:"Web developer & designer",t:["Web Design","Video"],u:"https://clipsedit.com"},
+{c:"Websites",s:"live",n:"Saffat IT Website",img:"saffatit",d:"Parent-company website that connects all the company's ventures under one identity.",r:"Web developer",t:["Web Design"],u:"https://saffatit.com"},
+{c:"Websites",s:"built",n:"Pixret Master Portfolio Design",img:"pixret",d:"Premium photo-editing portfolio design with an interactive before-and-after hero.",r:"Designer & developer",t:["HTML","CSS","JavaScript"]},
+{c:"Websites",s:"built",n:"Maison Vell",d:"Luxury fashion runway lookbook website design.",r:"Designer & developer",t:["Web Design"],ic:"👗",g:"linear-gradient(135deg,#78350f,#0f172a)"},
+// ---- My designs
+{c:"My UI kits & templates",s:"built",n:"Taskflow",img:"taskflow",d:"Project management SaaS UI: overview charts, Kanban board and team workload.",r:"My own design",t:["Dashboard","SaaS UI"]},
+{c:"My UI kits & templates",s:"built",n:"Shopdeck",img:"shopdeck",d:"E-commerce store admin dashboard with sales analytics.",r:"My own design",t:["Dashboard"]},
+{c:"My UI kits & templates",s:"built",n:"Vertex Admin",img:"vertex",d:"SaaS revenue and billing dashboard UI kit.",r:"My own design",t:["Dashboard","UI Kit"]},
+{c:"My UI kits & templates",s:"built",n:"Estate Residential",img:"estate",d:"Real estate agency website template.",r:"My own design",t:["Website"]},
+{c:"My UI kits & templates",s:"built",n:"Marlowe & Field",img:"marlowe",d:"Fashion e-commerce website template.",r:"My own design",t:["E-commerce"]},
+{c:"My UI kits & templates",s:"built",n:"Helix",img:"helix",d:"Fintech business-banking landing page.",r:"My own design",t:["Landing page"]},
+{c:"My UI kits & templates",s:"built",n:"Beacon",img:"beacon",d:"Plumbing and heating lead-generation website.",r:"My own design",t:["Website"]},
+{c:"My UI kits & templates",s:"built",n:"Noor Halvorsen",img:"noor",d:"Photographer portfolio website template.",r:"My own design",t:["Portfolio"]},
+{c:"My UI kits & templates",s:"built",n:"Kinetic",img:"kinetic",d:"Motion and brand design studio website.",r:"My own design",t:["Agency"]}
+];
+const L={live:"Live",dev:"In development",built:"Built"};
+const cats=["All",...new Set(P.map(p=>p.c))];
+let cur="All",q="";
+const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+document.getElementById("sTotal").textContent=P.length;
+document.getElementById("sLive").textContent=P.filter(p=>p.s==="live").length;
+document.getElementById("sExt").textContent=P.filter(p=>p.c==="Chrome extensions").length;
+const F=document.getElementById("filters");
+F.innerHTML=cats.map(c=>`<button class="f${c==="All"?" on":""}" data-c="${c}">${c}<i>${c==="All"?P.length:P.filter(p=>p.c===c).length}</i></button>`).join("");
+F.onclick=e=>{const b=e.target.closest(".f");if(!b)return;cur=b.dataset.c;[...F.children].forEach(x=>x.classList.toggle("on",x===b));draw()};
+document.getElementById("q").oninput=e=>{q=e.target.value.toLowerCase();draw()};
+function card(p){
+  const th=p.img?`<img src="img/${p.img}.jpg" alt="${esc(p.n)} screenshot" loading="lazy">`:`<div class="tile" style="--g:${p.g}"><div class="ic">${p.ic}</div><div class="tn">${esc(p.n)}</div><div class="tt">${esc(p.c)}</div></div>`;
+  return `<article class="card"><div class="thumb">${th}<span class="badge ${p.s}">${L[p.s]}</span></div><div class="body"><div class="cat">${esc(p.c)}</div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="role"><span>Role:</span> ${esc(p.r)}</div><div class="tags">${p.t.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>${p.u?`<a class="go" href="${p.u}" target="_blank" rel="noopener">Open live ↗</a>`:""}</div></article>`;
+}
+function draw(){
+  const list=P.filter(p=>(cur==="All"||p.c===cur)&&(!q||(p.n+" "+p.d+" "+p.t.join(" ")).toLowerCase().includes(q)));
+  document.getElementById("grid").innerHTML=list.map(card).join("");
+  document.getElementById("empty").style.display=list.length?"none":"block";
+}
+draw();
+</script>
+</body>
+</html>
