@@ -7,7 +7,7 @@
 <meta name="description" content="44 projects developed by Shonwor H.: live SaaS products, admin dashboards, Chrome extensions, AI & automation tools and business websites.">
 <meta property="og:title" content="Shonwor H. — Developer Portfolio (44 projects)">
 <meta property="og:description" content="Live SaaS products, dashboards, Chrome extensions, AI tools and websites.">
-<meta property="og:image" content="img/truzelo.jpg">
+<meta property="og:image" content="https://shawonkhan529-ux.github.io/portfolio/img/truzelo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -79,7 +79,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 60px}
 <header class="wrap">
   <nav>
     <div class="logo">Shonwor<span>.</span>H</div>
-    <a class="btn pri" href="https://www.upwork.com/freelancers/~01929d58418045b742" target="_blank" rel="noopener">Hire me on Upwork →</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="vexovix.html">Vexovix catalog · 61 products</a><a class="btn pri" href="https://www.upwork.com/freelancers/~01929d58418045b742" target="_blank" rel="noopener">Hire me on Upwork →</a></div>
   </nav>
   <section class="hero">
     <div class="kick">Web · SaaS · Automation Developer</div>
@@ -154,7 +154,7 @@ const P=[
 {c:"AI & automation",s:"built",n:"Jewelry QC Checker",d:"Python quality-control tool that checks edited jewelry photos against client rules before delivery.",r:"Developer",t:["Python","Image QC"],ic:"💍",g:"linear-gradient(135deg,#a16207,#0f172a)"},
 {c:"AI & automation",s:"built",n:"Freelancer Toolkit Pro (digital product)",img:"ftpro",d:"A complete freelancer kit sold as a digital product, with a sales page, portfolio templates and a marketing kit, in Bangla and English.",r:"Designer & developer",t:["HTML","Digital product"]},
 // ---- Websites
-{c:"Websites",s:"live",n:"Vexovix: Theme Store & Studio",img:"vexovix",d:"Agency website and digital product marketplace for WordPress themes, plugins and UI kits.",r:"Web developer & designer",t:["Web Design","Marketplace"],u:"https://vexovix.com"},
+{c:"Websites",s:"live",n:"Vexovix: Theme Store & Studio",img:"vexovix",d:"Agency website and theme marketplace. I designed and developed the store plus its full catalog of 45 WordPress block themes, 10 plugins and 6 dashboard UI kits, each with a live demo.",r:"Web developer & designer",t:["WordPress","Block Themes","Plugins","Marketplace"],u:"https://vexovix.com",x:"vexovix.html"},
 {c:"Websites",s:"live",n:"ColorVix Website",img:"colorvix",d:"Photo-editing agency website with service sliders, pricing and free-trial funnel, plus performance optimisation.",r:"Web developer & designer",t:["Web Design","Performance"],u:"https://colorvix.com"},
 {c:"Websites",s:"live",n:"ClipsEdit Website",img:"clipsedit",d:"Video-editing agency website with a full-screen video hero, services, gallery and pricing.",r:"Web developer & designer",t:["Web Design","Video"],u:"https://clipsedit.com"},
 {c:"Websites",s:"live",n:"Saffat IT Website",img:"saffatit",d:"Parent-company website that connects all the company's ventures under one identity.",r:"Web developer",t:["Web Design"],u:"https://saffatit.com"},
@@ -184,7 +184,7 @@ F.onclick=e=>{const b=e.target.closest(".f");if(!b)return;cur=b.dataset.c;[...F.
 document.getElementById("q").oninput=e=>{q=e.target.value.toLowerCase();draw()};
 function card(p){
   const th=p.img?`<img src="img/${p.img}.jpg" alt="${esc(p.n)} screenshot" loading="lazy">`:`<div class="tile" style="--g:${p.g}"><div class="ic">${p.ic}</div><div class="tn">${esc(p.n)}</div><div class="tt">${esc(p.c)}</div></div>`;
-  return `<article class="card"><div class="thumb">${th}<span class="badge ${p.s}">${L[p.s]}</span></div><div class="body"><div class="cat">${esc(p.c)}</div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="role"><span>Role:</span> ${esc(p.r)}</div><div class="tags">${p.t.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>${p.u?`<a class="go" href="${p.u}" target="_blank" rel="noopener">Open live ↗</a>`:""}</div></article>`;
+  return `<article class="card"><div class="thumb">${th}<span class="badge ${p.s}">${L[p.s]}</span></div><div class="body"><div class="cat">${esc(p.c)}</div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="role"><span>Role:</span> ${esc(p.r)}</div><div class="tags">${p.t.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>${p.u?`<a class="go" href="${p.u}" target="_blank" rel="noopener">Open live ↗</a>`:""}${p.x?` <a class="go" href="${p.x}" style="margin-left:14px">See all 61 products →</a>`:""}</div></article>`;
 }
 function draw(){
   const list=P.filter(p=>(cur==="All"||p.c===cur)&&(!q||(p.n+" "+p.d+" "+p.t.join(" ")).toLowerCase().includes(q)));

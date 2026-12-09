@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vexovix Product Catalog — 45 WordPress Themes, 10 Plugins, 6 UI Kits · Shonwor H.</title>
+<meta name="description" content="Every WordPress theme, plugin and dashboard UI kit I designed and developed for the Vexovix store, each with a live demo.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--panel:#0e121b;--panel2:#131926;--line:#1f2736;--text:#e8ecf4;--mut:#8a94a8;--acc:#6ee7b7;--acc2:#7fb2ff;--free:#34d399;--pro:#c4b5fd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.glow{position:fixed;inset:-20% -10% auto;height:620px;background:radial-gradient(600px 300px at 20% 30%,rgba(196,181,253,.12),transparent 70%),radial-gradient(520px 300px at 80% 10%,rgba(110,231,183,.10),transparent 70%);pointer-events:none}
+header,main,footer,.bar{position:relative;z-index:1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px}.logo span{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s}
+.btn.pri{background:var(--acc);color:#04130d}.btn.ghost{border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--acc)}
+.hero{padding:56px 0 30px}
+.kick{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--pro)}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:14px 0 16px;max-width:920px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--pro),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:17px;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:36px}
+.stat{background:var(--panel);padding:20px 22px}.stat b{display:block;font-size:28px}.stat span{color:var(--mut);font-size:13px}
+.note{margin-top:18px;padding:13px 17px;border:1px solid var(--line);border-radius:14px;color:var(--mut);font-size:13.5px}.note b{color:var(--text)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(7,9,15,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:13px 0;margin-top:34px}
+.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.f{cursor:pointer;font:600 13px Inter;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut)}
+.f.on{background:var(--text);color:var(--bg);border-color:var(--text)}.f i{font-style:normal;opacity:.6;margin-left:4px}
+.sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.search{margin-left:auto;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 16px;font:14px Inter;width:230px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;padding:30px 0 70px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#2c3850;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+.thumb{aspect-ratio:4/3;background:var(--panel2);position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:.5s}
+.card:hover .thumb img{transform:scale(1.04)}
+.badge{position:absolute;top:10px;left:10px;font:700 10.5px Inter;letter-spacing:.04em;padding:4px 9px;border-radius:999px;background:rgba(7,9,15,.82);border:1px solid rgba(255,255,255,.14)}
+.badge.f{color:var(--free)}.badge.p{color:var(--pro)}
+.kind{position:absolute;top:10px;right:10px;font:500 10.5px 'JetBrains Mono',monospace;padding:4px 8px;border-radius:6px;background:rgba(7,9,15,.82);color:#cbd5e1}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.cat{font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc2)}
+.card h3{font-size:16.5px;margin:4px 0 10px;line-height:1.3}
+.row{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:700}.price.f{color:var(--free)}
+.go{font-weight:600;font-size:13px;color:var(--acc)}.go:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--mut);font-size:13px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.search{width:100%;margin-left:0}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="./">Shonwor<span>.</span>H</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn ghost" href="./">← All 44 projects</a>
+      <a class="btn pri" href="https://www.upwork.com/freelancers/~01929d58418045b742" target="_blank" rel="noopener">Hire me on Upwork →</a>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="kick">Vexovix theme store · developed by me</div>
+    <h1>45 WordPress themes, 10 plugins and 6 dashboard UI kits, <em>each with a live demo.</em></h1>
+    <p class="lead">I designed and developed this full product catalog for Vexovix, my company's theme store. Every item is a working WordPress block theme, plugin or HTML UI kit. Open any demo to try the real thing in your browser.</p>
+    <div class="stats">
+      <div class="stat"><b id="nT">45</b><span>WordPress block themes</span></div>
+      <div class="stat"><b id="nP">10</b><span>WordPress plugins</span></div>
+      <div class="stat"><b id="nK">6</b><span>dashboard UI kits</span></div>
+      <div class="stat"><b id="nF">17</b><span>free items</span></div>
+    </div>
+    <div class="note"><b>Ownership note:</b> The Vexovix store and its products belong to Saffat IT Firm. I am the designer and developer. The previews and demos below are loaded live from vexovix.com.</div>
+  </section>
+</header>
+<div class="bar"><div class="wrap" id="bar"></div></div>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<footer class="wrap">© 2026 Shonwor H. · The Vexovix products belong to Saffat IT Firm. <a href="https://vexovix.com" target="_blank" rel="noopener" style="color:var(--acc)">Visit the live store ↗</a></footer>
+<script src="vx.js"></script>
+<script>
+const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const by=k=>VX.filter(x=>x.k===k).length;
+nT.textContent=by("Theme");nP.textContent=by("Plugin");nK.textContent=by("UI Kit");nF.textContent=VX.filter(x=>x.t==="f").length;
+let kind="All",tier="All",q="";
+const kinds=[["All",VX.length],["Theme",by("Theme")],["Plugin",by("Plugin")],["UI Kit",by("UI Kit")]];
+const tiers=[["All","All prices"],["f","Free"],["p","Premium"]];
+bar.innerHTML=kinds.map(([k,n])=>`<button class="f${k==="All"?" on":""}" data-k="${k}">${k==="All"?"All":k+"s"}<i>${n}</i></button>`).join("")+`<span class="sep"></span>`+tiers.map(([t,l])=>`<button class="f${t==="All"?" on":""}" data-t="${t}">${l}</button>`).join("")+`<input class="search" id="q" placeholder="Search by name or industry…">`;
+bar.onclick=e=>{const b=e.target.closest(".f");if(!b)return;if(b.dataset.k){kind=b.dataset.k;bar.querySelectorAll("[data-k]").forEach(x=>x.classList.toggle("on",x===b))}else{tier=b.dataset.t;bar.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",x===b))}draw()};
+document.getElementById("q").oninput=e=>{q=e.target.value.toLowerCase();draw()};
+function draw(){
+  const L=VX.filter(x=>(kind==="All"||x.k===kind)&&(tier==="All"||x.t===tier)&&(!q||(x.n+" "+x.c).toLowerCase().includes(q)));
+  grid.innerHTML=L.map(x=>`<article class="card"><a class="thumb" href="${x.demo}" target="_blank" rel="noopener"><img src="${x.img}" alt="${esc(x.n)} preview" loading="lazy" referrerpolicy="no-referrer"><span class="badge ${x.t}">${x.t==="f"?"FREE":"PREMIUM"}</span><span class="kind">${x.k}</span></a><div class="body"><div class="cat">${esc(x.c)}</div><h3>${esc(x.n)}</h3><div class="row"><span class="price ${x.t}">${x.p?"$"+x.p:"Free"}</span><a class="go" href="${x.demo}" target="_blank" rel="noopener">Live demo ↗</a></div></div></article>`).join("");
+}
+draw();
+</script>
+</body>
+</html>
