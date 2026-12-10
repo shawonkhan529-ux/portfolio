@@ -1,12 +1,40 @@
 # Shonwor H. — Web, SaaS & Automation Developer
 
-### 👉 [View the full interactive portfolio (44 projects)](https://shawonkhan529-ux.github.io/portfolio/)
+### 👉 [View the full interactive portfolio (46 projects)](https://shawonkhan529-ux.github.io/portfolio/)
 
 Web and software developer from Bangladesh. I have spent 8 years in-house at **Saffat IT Firm**, an IT company serving US and international clients. I design and build SaaS web apps, admin dashboards, Chrome extensions, AI tools, automation systems and business websites, covering both the UI/UX design and the code.
 
 > **Ownership note:** I am the developer of the projects below. The company products (Truzelo, ColorVix, ClipsEdit, Pixret, Vexovix and others) belong to Saffat IT Firm and its brands, not to me. This repository is a portfolio of my work. It does not contain their private source code.
 
 **Stack:** React · Next.js · Node.js · NestJS · PHP 8 · MySQL · PostgreSQL · Tailwind CSS · Flutter · Python · n8n · Docker / Dokploy · Cloudflare · Chrome Extensions (Manifest V3) · WordPress / Elementor · OpenAI / Gemini APIs
+
+---
+
+### ▶ [Case studies with screenshots & video walkthroughs](https://shawonkhan529-ux.github.io/portfolio/case-studies.html)
+
+## Case studies
+
+| Project | What it is | Screenshots / video |
+|---|---|---|
+| **Fixora** | One-click SEO-fix SaaS for agencies: scan, prioritised fixes applied through a WordPress connector, change log, white-label reports. | [6 screenshots](https://shawonkhan529-ux.github.io/portfolio/case-studies.html#fixora) |
+| **VEXOVIX Marketplace** | Theme & plugin store with live demos and a live theme customizer. | [▶ video + 5 screenshots](https://shawonkhan529-ux.github.io/portfolio/case-studies.html#vxstore) |
+| **ColorVix agency website** | Photo-editing agency site with live before/after sliders and an AI studio demo. | [▶ video + 5 screenshots](https://shawonkhan529-ux.github.io/portfolio/case-studies.html#cvsite) |
+| **ColorVix Photo Studio** | In-browser photo score, background removal, pen-tool clipping paths, store scan. | [6 screenshots](https://shawonkhan529-ux.github.io/portfolio/case-studies.html#colorvix) |
+| **AI Client Finder** | Chrome extension: find leads, audit their websites, draft outreach. | [6 screenshots](https://shawonkhan529-ux.github.io/portfolio/case-studies.html#clientfinder) |
+| **Bornomart** | Multi-category e-commerce store with COD and WhatsApp ordering. | [4 screenshots](https://shawonkhan529-ux.github.io/portfolio/case-studies.html#bornomart) |
+| **AI SEO Pro** | WordPress plugin for AI on-page SEO fixes, sitemap and robots.txt. | [2 screenshots](https://shawonkhan529-ux.github.io/portfolio/case-studies.html#aiseo) |
+| **Pixret** | 70+ free in-browser image and utility tools, offline PWA. | [3 screenshots](https://shawonkhan529-ux.github.io/portfolio/case-studies.html#pixret) |
+| **ProposalScore** | Chrome side-panel extension that scores freelance proposals. | [screenshot](https://shawonkhan529-ux.github.io/portfolio/case-studies.html#proposalscore) |
+
+[![VEXOVIX marketplace – watch the walkthrough](showcase/vxstore_0cover.jpg)](showcase/video/vexovix-store-demo.mp4)
+[![ColorVix website – watch the walkthrough](showcase/cvsite_0cover.jpg)](showcase/video/colorvix-site-demo.mp4)
+![Fixora](showcase/fixora_0cover.jpg)
+![ColorVix Photo Studio](showcase/colorvix_0cover.jpg)
+![AI Client Finder](showcase/clientfinder_0cover.jpg)
+![Bornomart](showcase/bornomart_0cover.jpg)
+![AI SEO Pro](showcase/aiseo_0cover.jpg)
+![Pixret](showcase/pixret_0cover.jpg)
+![ProposalScore](showcase/proposalscore_0.jpg)
 
 ---
 

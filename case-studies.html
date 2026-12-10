@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case studies with screenshots &amp; video · Shonwor H.</title>
+<meta name="description" content="Screenshots and video walkthroughs of SaaS apps, Chrome extensions, WordPress plugins and websites developed by Shonwor H.">
+<meta property="og:title" content="Case studies · Shonwor H. — Developer Portfolio">
+<meta property="og:image" content="https://shawonkhan529-ux.github.io/portfolio/showcase/fixora_0cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--panel:#0e121b;--panel2:#131926;--line:#1f2736;--text:#e8ecf4;--mut:#8a94a8;--acc:#6ee7b7;--acc2:#7fb2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:18px}.logo span{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s}
+.btn.pri{background:var(--acc);color:#04130d}.btn.ghost{border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--acc)}
+.kick{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:14px 0 14px}
+.lead{color:var(--mut);max-width:760px;font-size:17px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 10px}
+.toc a{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.toc a:hover{border-color:var(--acc)}
+.cs{border-top:1px solid var(--line);padding:56px 0}
+.cs .cat{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2)}
+.cs h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.025em;margin:6px 0 10px;line-height:1.15}
+.cs p{color:var(--mut);max-width:820px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;align-items:center}
+.tag{font-size:12px;padding:3px 10px;border-radius:6px;background:var(--panel2);color:#aab4c8;border:1px solid var(--line)}
+.role{font-size:13px;margin-right:8px}.role b{color:var(--mut);font-weight:500}
+.live{color:var(--acc);font-weight:600;font-size:14px;margin-left:6px}
+.hero-img{margin-top:24px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.hero-img img,.hero-img video{display:block;width:100%;height:auto}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}
+.gal a{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel);display:block}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:.25s}
+.gal a:hover img{transform:scale(1.03)}
+.vlabel{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:22px 0 -12px}
+footer{border-top:1px solid var(--line);padding:46px 0 60px;color:var(--mut);font-size:13px}
+.lb{position:fixed;inset:0;background:rgba(3,5,10,.92);display:none;align-items:center;justify-content:center;z-index:9;padding:24px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;border-radius:10px}
+.lb.on{display:flex}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="index.html">Shonwor<span>.</span>H</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="index.html">← All 46 projects</a><a class="btn pri" href="https://www.upwork.com/freelancers/~01929d58418045b742" target="_blank" rel="noopener">Hire me on Upwork →</a></div>
+  </nav>
+  <div class="kick">Case studies</div>
+  <h1>Screenshots and video walkthroughs</h1>
+  <p class="lead">A closer look at the products I developed: what each one does, my role, the stack, and real screenshots. Two of them include a screen-recorded walkthrough. Client and private data in the screenshots is blurred.</p>
+  <div class="toc" id="toc"></div>
+</header>
+<main class="wrap" id="list"></main>
+<footer class="wrap">© 2026 Shonwor H. I am the developer of these projects. The company products shown (Fixora, ColorVix, Vexovix, Pixret, Bornomart and others) belong to Saffat IT Firm and its brands. This page shows my work and contains no private source code.</footer>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+const CS=[
+{id:"fixora",c:"SaaS platform",n:"Fixora: One-Click SEO Fix SaaS for Agencies",d:"Scans a client website and fixes SEO problems in one click: meta titles and descriptions, headings, schema, broken links, image alt text, speed and mobile issues. A clear score lists problems by priority, a WordPress connector applies the fixes on the real site, and every change is logged so it can be reviewed or undone. White-label PDF reports for agency clients.",r:"Full-stack developer & UI designer",t:["React","PHP","SaaS","WordPress plugin","Docker"],u:"https://softsell.tech",n_img:6},
+{id:"vxstore",c:"Marketplace website",n:"VEXOVIX: Theme & Plugin Marketplace with Live Customizer",d:"A digital product store for 45+ WordPress block themes, plugins, UI kits and bundles. Buyers filter by type, price and industry, open live demos, and use a live customizer to change colours, fonts, layout and logo before buying.",r:"Full-stack developer & product designer",t:["WordPress","Block themes","JavaScript","E-commerce"],u:"https://vexovix.com",n_img:5,v:"vexovix-store-demo"},
+{id:"cvsite",c:"Agency website",n:"ColorVix: Photo Editing Agency Website with Live Before/After Demos",d:"A premium website for a photo-editing agency serving e-commerce brands: live before-and-after sliders, an AI studio demo by category, service and pricing sections and a free-trial funnel, tuned for speed.",r:"Web developer & designer",t:["Web design","JavaScript","Animation","Responsive"],u:"https://colorvix.com",n_img:5,v:"colorvix-site-demo"},
+{id:"colorvix",c:"Web app",n:"ColorVix Photo Studio: Background Removal, Pen Tool & Store Scan",d:"A free in-browser photo studio that brings leads to a photo-editing agency: instant photo quality score, one-click background removal, a pen-tool clipping-path editor, marketplace-ready export, and a store scan that checks every product photo on a website.",r:"Full-stack developer & UI designer",t:["JavaScript","Canvas","AI background removal","UX/UI"],u:"https://colorvix.com/photo-checker/",n_img:6},
+{id:"clientfinder",c:"Chrome extension",n:"AI Client Finder: Lead Generation & Outreach Extension",d:"Finds business leads, audits each lead's website for problems, scores the opportunity and drafts a personalised outreach email, with a pipeline to track who is waiting for a reply.",r:"Developer & UI designer",t:["Manifest V3","JavaScript","AI","Lead generation"],n_img:6},
+{id:"bornomart",c:"E-commerce",n:"Bornomart: Multi-Category E-commerce Store",d:"An online store for gadgets, electronics and lifestyle products: category pages, product cards with discounts and stock, cart, cash on delivery and WhatsApp ordering, designed mobile-first.",r:"Web developer & designer",t:["E-commerce","Responsive","UX/UI"],n_img:4},
+{id:"aiseo",c:"WordPress plugin",n:"AI SEO Pro: WordPress Plugin for Automated On-Page SEO",d:"Audits every page and post for on-page SEO issues and fixes them with AI. Site-wide SEO score in the WordPress admin, priority list, bulk one-click fixes, XML sitemap and robots.txt manager.",r:"WordPress plugin developer",t:["WordPress","PHP","AI","Technical SEO"],n_img:2},
+{id:"pixret",c:"Web app / PWA",n:"Pixret: 70+ Free In-Browser Image & Utility Tools",d:"Image compressor, resizer, cropper, format converters, upscaler, enhancer and more, plus text, developer and calculator tools. Files are processed 100% in the browser and the site works offline as an installable PWA.",r:"Front-end developer & UI designer",t:["React","Vite","Tailwind","PWA"],n_img:3},
+{id:"proposalscore",c:"Chrome extension",n:"ProposalScore: Freelance Proposal Scorer",d:"A side-panel extension that scores a proposal against the job post and gives prioritised tips on hook, relevance, proof, length, tone and call to action. It can also review a freelancer profile.",r:"Chrome extension developer & designer",t:["Manifest V3","Side panel","AI"],n_img:0,one:"proposalscore_0"}
+];
+const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+document.getElementById("toc").innerHTML=CS.map(x=>`<a href="#${x.id}">${esc(x.n.split(":")[0])}${x.v?" ▶":""}</a>`).join("");
+document.getElementById("list").innerHTML=CS.map(x=>{
+  const cover=x.one?`showcase/${x.one}.jpg`:`showcase/${x.id}_0cover.jpg`;
+  let g="";for(let i=1;i<x.n_img;i++)g+=`<a href="showcase/${x.id}_${i}.jpg"><img src="showcase/${x.id}_${i}.jpg" alt="${esc(x.n)} screenshot ${i}" loading="lazy"></a>`;
+  const vid=x.v?`<div class="vlabel">▶ Video walkthrough</div><div class="hero-img"><video src="showcase/video/${x.v}.mp4" poster="${cover}" controls preload="none" playsinline></video></div>`:"";
+  return `<section class="cs" id="${x.id}"><div class="cat">${esc(x.c)}</div><h2>${esc(x.n)}</h2><p>${esc(x.d)}</p>
+  <div class="meta"><span class="role"><b>Role:</b> ${esc(x.r)}</span>${x.t.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}${x.u?`<a class="live" href="${x.u}" target="_blank" rel="noopener">Open live ↗</a>`:""}</div>
+  ${vid}<div class="hero-img"${x.v?' style="margin-top:14px"':''}><img src="${cover}" alt="${esc(x.n)}" loading="lazy"></div>${g?`<div class="gal">${g}</div>`:""}</section>`}).join("");
+const lb=document.getElementById("lb");
+document.addEventListener("click",e=>{const a=e.target.closest(".gal a");if(a){e.preventDefault();lb.querySelector("img").src=a.href;lb.classList.add("on")}else if(e.target.closest("#lb"))lb.classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("on")});
+if(location.hash){const t=document.querySelector(location.hash);t&&t.scrollIntoView()}
+</script>
+</body>
+</html>
