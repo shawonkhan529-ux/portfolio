@@ -18,6 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 9a5 5 0 0 1 5-5h12l7 7v12a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z' fill='%23121311'/%3E%3Cpath d='M21 4v4.6A2.4 2.4 0 0 0 23.4 11H28z' fill='%2334d58f'/%3E%3Crect x='9' y='17.4' width='10' height='2.6' rx='1.3' fill='%23fff'/%3E%3Crect x='9' y='12.4' width='5.5' height='2.6' rx='1.3' fill='%23fff' opacity='.55'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff;--paper:#fff;--ink:#121311;--ink2:#3a3c37;--mute:#75776f;--line:#e5e5df;--green:#14a366;--greenink:#0b7a4b;--mint:#e2f5ea;--leaf:#34d58f;--r:22px;--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box}
@@ -255,13 +256,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 
 /* wordmark */
-.wm{font-weight:500;letter-spacing:-.045em;text-transform:lowercase;position:relative;white-space:nowrap}
-.wm::after{content:"";display:inline-block;width:.3em;height:.3em;margin-left:.07em;vertical-align:.62em;background:var(--leaf);clip-path:polygon(0 0,0 100%,100% 100%);border-radius:0 0 0 .05em;transition:transform .5s var(--ease)}
-.brand:hover .wm::after{transform:rotate(-90deg)}
-.brand .wm{font-size:22px}.brand .wm::after{width:.38em;height:.38em;vertical-align:.5em}
-.marq .wm{font-weight:400;letter-spacing:-.055em}
-.curtain .wm{font-size:clamp(40px,5vw,64px)}
-.bigmark{display:block!important;font-size:clamp(84px,19vw,280px);color:var(--ink);line-height:.82;margin-bottom:34px;overflow:hidden;padding-top:.06em}
+.wm{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;text-transform:none;position:relative;white-space:nowrap;display:inline-block;line-height:1}
+.wm .l{display:inline-block;transform:translateY(0);transition:transform .5s var(--ease)}
+.js .wm.anim .l{opacity:0;transform:translateY(.45em) rotate(6deg);animation:wmin .9s var(--ease) forwards}
+@keyframes wmin{to{opacity:1;transform:none}}
+.brand:hover .wm .l{animation:wave .7s var(--ease) both}
+@keyframes wave{40%{transform:translateY(-.14em)}100%{transform:none}}
+.wm::after{content:"";display:inline-block;width:.26em;height:.26em;margin-left:.08em;vertical-align:.78em;background:var(--leaf);clip-path:polygon(0 0,0 100%,100% 100%);transform-origin:0 100%;animation:peel 6s var(--ease) 1.6s infinite}
+@keyframes peel{0%,82%,100%{transform:none}88%{transform:rotate(-90deg) scale(.9)}94%{transform:none}}
+.brand .wm{font-size:29px;margin-top:-2px}
+.marq .wm{font-size:1.06em;letter-spacing:-.02em}
+.curtain .wm{font-size:clamp(52px,6vw,84px)}
+.bigmark{display:block!important;font-size:clamp(96px,21vw,320px);color:var(--ink);line-height:.82;margin-bottom:34px;overflow:hidden;padding-top:.06em}
 /* polish */
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 .kicker{font-size:14px;color:var(--leaf);margin:0 0 18px!important}
@@ -471,6 +477,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js" defer></script>
 <script>
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* wordmark letters */
+document.querySelectorAll('.wm').forEach((w,wi)=>{const t=w.textContent;w.setAttribute('aria-label',t);w.textContent='';[...t].forEach((c,i)=>{const l=document.createElement('span');l.className='l';l.setAttribute('aria-hidden','true');l.textContent=c;l.style.animationDelay=(0.35+i*0.06)+'s';w.appendChild(l)});if(!calm&&!w.closest('.marq')&&!w.closest('.bigmark'))w.classList.add('anim')});
+document.querySelectorAll('.brand').forEach(b=>b.addEventListener('pointerenter',()=>b.querySelectorAll('.wm .l').forEach((l,i)=>{l.style.animation='none';l.offsetWidth;l.style.animation=`wave .7s cubic-bezier(.2,.7,.1,1) ${i*0.045}s both`})));
 /* split headings into words */
 document.querySelectorAll('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;w.appendChild(i);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el);el.querySelectorAll('.w>span').forEach((s,k)=>s.style.transitionDelay=(k*28)+'ms')});
 /* reveal on scroll */
