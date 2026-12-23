@@ -16,6 +16,8 @@ Contact: shawonkhan529@gmail.com, WhatsApp +8801790734412
 
 - Automate lead generation and outreach: n8n with AI writing. Proof: a 4-workflow cold email system in use for two brands.
 - Add AI to a website, product or workflow: Gemini API, LLMs, MCP. Proof: Truzelo's MCP server lets AI assistants verify emails.
+- Build an AI agent that works on a computer: Python agent, Playwright, Gemini. Proof: AI PC Assistant, in development.
+- Build office management software: attendance, tasks, reports, Windows apps. Proof: SAFFAT Attendance in daily use at Saffat IT.
 - Build a SaaS with accounts, plans and an API: React, Next.js, Node.js, PHP. Proof: Truzelo and Fixraw, both live.
 - Build an Android app or custom Windows software: Android, Windows, PWA, Electron. Proof: SAFFAT Attendance runs on Windows employee and admin apps at Saffat IT; he also built the ClipsEdit Android app.
 - Build a Chrome extension: Manifest V3, side panels, AI. Proof: 11 extensions built, including AI Client Finder.
