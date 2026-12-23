@@ -1,0 +1,26 @@
+# Shawon (Shonwor Hossen)
+
+> White-label full-stack and AI developer for agencies, based in Bangladesh. Builds SaaS products, AI automations with n8n, Chrome extensions and WordPress themes and plugins. Has worked at Saffat IT for 8 years; Saffat IT owns the products he builds there.
+
+Full name: Shonwor Hossen, known as Shawon.
+Works with agencies as a white-label developer: their brand, NDA, full source code in their repository.
+Time zone: Bangladesh (GMT+6); calls 8 to 11 AM US Eastern.
+Contact: shawonkhan529@gmail.com
+
+## Portfolio
+
+- [Home](https://portfolio.sawon.tech/): six case studies, agency terms and starting prices
+- [All 55 projects](https://portfolio.sawon.tech/projects.html): every project with its status
+- [Case studies and videos](https://portfolio.sawon.tech/case-studies.html): screenshots and walkthroughs
+- [VEXOVIX catalog](https://portfolio.sawon.tech/vexovix.html): 45 WordPress block themes, 10 plugins and 6 UI kits
+
+## Live products he built
+
+- [Fixraw](https://fixraw.com): SaaS that audits a website, fixes SEO and AI-search problems in one click and proves it with a new audit. Real run on saffatit.com, 14 Dec 2026: score 77 to 88, 12 of 14 fixes confirmed.
+- [Truzelo](https://truzelo.com): email verification SaaS with bulk cleaning, REST API, MCP server for AI assistants and a Chrome extension.
+- [ColorVix Photo Checker](https://colorvix.com/photo-checker/): free product-photo checker with 25+ checks.
+- [ColorVix landing page](https://colorvix.com/landing/): interactive landing page with before-and-after samples and a live retouch lab.
+
+## Profiles
+
+- [GitHub](https://github.com/shawonkhan529-ux)
