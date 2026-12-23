@@ -77,13 +77,13 @@ p{margin:0}
 .globe{width:58px;height:58px;border-radius:50%;background:#9ea3a0;display:grid;place-items:center;color:#fff}
 .globe svg{width:30px;height:30px;animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.side.right{right:max(24px,calc((100vw - 1240px)/2));top:30%;font-size:clamp(20px,1.9vw,28px);line-height:1.22;letter-spacing:-.02em}
+.side.right{right:max(24px,calc((100vw - 1240px)/2));top:32%;max-width:250px;font-size:clamp(20px,1.9vw,28px);line-height:1.22;letter-spacing:-.02em}
 .side.right .dn{width:22px;height:22px;margin-bottom:26px}
 .fade{opacity:0;transform:translateY(14px);transition:opacity 1s var(--ease) .3s,transform 1s var(--ease) .3s}
 .ready .fade{opacity:1;transform:none}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--leaf);display:inline-block}
 /* stage */
-.stage{width:min(760px,62vw);margin:10px auto 0;position:relative;animation:float 9s ease-in-out infinite}
+.stage{width:min(640px,44vw);margin:10px auto 0;position:relative;animation:float 9s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
 .win{position:relative;background:#fff;border-radius:26px;border:1px solid var(--line);box-shadow:0 1px 1px rgba(18,19,17,.03),0 12px 24px -10px rgba(18,19,17,.10),0 50px 100px -40px rgba(18,19,17,.22);overflow:hidden}
 .bar{display:flex;align-items:center;gap:7px;height:50px;padding:0 18px;border-bottom:1px solid var(--line);background:#fbfbf9}
@@ -262,8 +262,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 @media (max-width:1080px){
  .links{display:none}
  .introgrid{grid-template-columns:1fr;gap:36px}
- .stage{width:min(760px,78vw)}
- .side.left{top:auto;bottom:250px}
+ .hero{padding-top:104px;min-height:0}
+ .stage{width:min(680px,100%);margin-top:0}
+ .side{position:relative;top:auto;left:auto;right:auto}
+ .side.right{order:-1;padding:0 max(18px,calc((100% - 680px)/2)) 26px;max-width:none;font-size:20px}.side.right .dn{display:none}
+ .side.left{margin-top:30px;align-self:flex-start}
  .svc{grid-template-columns:1fr 1fr}
  .proofgrid,.about,.contact .wrapin{grid-template-columns:1fr;gap:44px}
  .work a{grid-template-columns:1fr auto 24px}
@@ -272,11 +275,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 @media (max-width:720px){
  body{font-size:16px}
  .wrap{width:min(1240px,100% - 36px)}
- .hero{padding-top:104px;min-height:0}
- .stage{width:100%;margin-top:0}
- .side{position:relative;top:auto;left:auto;right:auto}
- .side.right{order:-1;padding:0 18px 22px;font-size:20px}.side.right .dn{display:none}
- .side.left{margin-top:26px;align-self:flex-start}
+ .side.right{padding:0 18px 22px}
  .place{padding:10px 10px 10px 18px;font-size:13.5px}.globe{width:46px;height:46px}
  .marq{padding-top:40px}
  .intro{padding-top:90px}
