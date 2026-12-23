@@ -628,7 +628,7 @@ const wl=document.getElementById('worklist'),peek=document.getElementById('peek'
 const arr='<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 work.forEach(([n,w,r,u,img],i)=>{const li=document.createElement('li');
  const th=img?`<img src="${img}" alt="" loading="lazy" width="1600" height="1000">`:flow;
- li.innerHTML=`<a ${u?`href="${u}"`:'aria-disabled="true"'} data-i="${i}"><span class="nm">${n}</span><span class="what">${w}</span><span class="res">${r}</span>${arr}<span class="thumb">${th}</span></a>`;wl.appendChild(li);
+ li.innerHTML=`<a ${u?`href="${u}"`:'aria-disabled="true"'} data-i="${i}"><span class="nm">${n}</span><span class="what">${w}</span><span class="res">${r}</span>${u?arr:''}<span class="thumb">${th}</span></a>`;wl.appendChild(li);
  const p=document.createElement('div');p.innerHTML=th;const el=p.firstElementChild;el.dataset.i=i;peek.appendChild(el)});
 const pk=[...peek.children];
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
