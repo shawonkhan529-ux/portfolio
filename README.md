@@ -1,6 +1,6 @@
 # Shawon (Shonwor H.) · Full-stack & AI developer
 
-### 👉 [Open the portfolio: 55 projects, live products and case studies](https://shawonkhan529-ux.github.io/portfolio/)
+### 👉 [Open the portfolio: 55 projects, live products and case studies](https://portfolio.sawon.tech/)
 
 Web and software developer from Bangladesh. For 8 years I've designed and built software at **Saffat IT** for international clients, mostly in the US and UK: SaaS products, Chrome extensions, WordPress themes and plugins, n8n automations, AI tools, office software and websites. I do both the UI/UX design and the code, and I deploy what I build.
 
@@ -15,11 +15,11 @@ Web and software developer from Bangladesh. For 8 years I've designed and built 
 | **ColorVix Photo Checker** | Free product photo checker with 25+ checks, a browser photo studio and AI Photo Fix | [colorvix.com/photo-checker](https://colorvix.com/photo-checker/) |
 | **ClipsEdit Video Checker** | Scores short videos in the browser: 12 checks, 11 one-click fixes, plus a timeline editor | [clipsedit.com/video-checker](https://clipsedit.com/video-checker/) |
 | **ColorVix landing page** | One-page agency site with a drag-to-compare hero and a live retouch lab | [colorvix.com/landing](https://colorvix.com/landing/) |
-| **VEXOVIX** | Theme store: 45 block themes, 10 plugins and 6 UI kits with live demos | [vexovix.com](https://vexovix.com) · [catalog](https://shawonkhan529-ux.github.io/portfolio/vexovix.html) |
+| **VEXOVIX** | Theme store: 45 block themes, 10 plugins and 6 UI kits with live demos | [vexovix.com](https://vexovix.com) · [catalog](https://portfolio.sawon.tech/vexovix.html) |
 | **NOORAIA** | Fashion store with 211 products, cash on delivery, bKash and Nagad | [nooraia.com](https://nooraia.com) |
 | **LeadRadar Pro** | Lead-generation Chrome extension with signed licence keys | [saffatit.com/lead](https://saffatit.com/lead/) |
 
-▶ [Case studies with screenshots and two video walkthroughs](https://shawonkhan529-ux.github.io/portfolio/case-studies.html)
+▶ [Case studies with screenshots and two video walkthroughs](https://portfolio.sawon.tech/case-studies.html)
 
 ## What I build
 
