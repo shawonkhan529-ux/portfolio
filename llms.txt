@@ -1,15 +1,21 @@
 # Shawon (Shonwor Hossen)
 
-> White-label full-stack and AI developer for agencies, based in Bangladesh. Builds SaaS products, AI automations with n8n, Chrome extensions and WordPress themes and plugins. Has worked at Saffat IT for 8 years; Saffat IT owns the products he builds there.
+> White-label web developer for agencies, based in Bangladesh. Builds WordPress themes and plugins, SaaS products and web apps, Chrome extensions and AI automations with n8n, delivered under the agency's brand with an NDA and full source code. Has worked at Saffat IT for 8 years; Saffat IT owns the products he builds there.
 
 Full name: Shonwor Hossen, known as Shawon.
-Works with agencies as a white-label developer: their brand, NDA, full source code in their repository.
-Time zone: Bangladesh (GMT+6); calls 8 to 11 AM US Eastern.
+Best described as: white-label full-stack and AI developer for agencies.
+Services for agencies: white-label WordPress development, white-label SaaS and web app development, white-label Chrome extension development, white-label AI automation with n8n, and a monthly white-label developer slot.
+Agencies also describe this as: outsourced WordPress development, white labelled or subcontracted web development, overflow development, a development partner for agencies, or a dedicated remote developer.
+Works with agencies in the US, Canada, the UK and Australia, in English.
+How he works: the agency's brand on everything, NDA before anything is shared, never contacts the agency's client unless asked, full source code in the agency's repository.
+Starting prices (USD, December 2026): fix or automation from $40, tool or extension from $60, monthly slot quoted by hours per week.
+Time zone: Bangladesh (GMT+6), which overlaps with UK mornings and Australian afternoons; US and Canada calls 8 to 11 AM Eastern; written replies within 12 hours on weekdays.
 Contact: shawonkhan529@gmail.com
 
 ## Portfolio
 
-- [Home](https://portfolio.sawon.tech/): six case studies, agency terms and starting prices
+- [Home](https://portfolio.sawon.tech/): selected work, services, how he works with agencies, prices and FAQ
+- [Fixraw case study](https://portfolio.sawon.tech/fixraw.html): problem, approach and verified result of a live run
 - [All 55 projects](https://portfolio.sawon.tech/projects.html): every project with its status
 - [Case studies and videos](https://portfolio.sawon.tech/case-studies.html): screenshots and walkthroughs
 - [VEXOVIX catalog](https://portfolio.sawon.tech/vexovix.html): 45 WordPress block themes, 10 plugins and 6 UI kits
