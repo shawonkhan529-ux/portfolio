@@ -1,20 +1,31 @@
 # Shawon (Shonwor Hossen)
 
-> White-label web developer for agencies, based in Bangladesh. Builds WordPress themes and plugins, SaaS products and web apps, Chrome extensions and AI automations with n8n, delivered under the agency's brand with an NDA and full source code. Has worked at Saffat IT for 8 years; Saffat IT owns the products he builds there.
+> AI automation engineer for agencies, based in Bangladesh. Puts AI to work inside agencies and the businesses they serve: automated workflows and AI integrations that connect their tools and keep running. Also builds white-label SaaS products, Chrome extensions, WordPress themes, plugins and templates, and designs dashboards and UI kits. Has worked at Saffat IT for 8 years; Saffat IT owns the products he builds there.
 
-Full name: Shonwor Hossen, known as Shawon.
-Best described as: white-label full-stack and AI developer for agencies.
-Services for agencies: white-label WordPress development, white-label SaaS and web app development, white-label Chrome extension development, white-label AI automation with n8n, and a monthly white-label developer slot.
-Agencies also describe this as: outsourced WordPress development, white labelled or subcontracted web development, overflow development, a development partner for agencies, or a dedicated remote developer.
+Name: Shawon. Full name: Shonwor Hossen.
+Main specialty: AI automation engineer for agencies (workflows with n8n, AI integrations with LLMs such as the Gemini API, MCP servers for AI assistants).
+Supporting skills, each with live work: SaaS and web apps (React, Next.js, Node.js, NestJS, PHP), Chrome extensions (Manifest V3), WordPress block themes, plugins and templates, UI and UX design, motion graphics.
+Delivery: end to end, from brief to hand-over, under the agency's brand with an NDA and full source code in the agency's repository.
+Agencies also describe this as: white-label developer, outsourced WordPress development, white labelled or subcontracted web development, overflow development, a development partner for agencies, or a dedicated remote developer.
 Works with agencies in the US, Canada, the UK and Australia, in English.
-How he works: the agency's brand on everything, NDA before anything is shared, never contacts the agency's client unless asked, full source code in the agency's repository.
 Starting prices (USD, December 2026): fix or automation from $40, tool or extension from $60, monthly slot quoted by hours per week.
 Time zone: Bangladesh (GMT+6), which overlaps with UK mornings and Australian afternoons; US and Canada calls 8 to 11 AM Eastern; written replies within 12 hours on weekdays.
-Contact: shawonkhan529@gmail.com
+Contact: shawonkhan529@gmail.com, WhatsApp +8801790734412
+
+## Hire him to
+
+- Automate lead generation and outreach: n8n with AI writing. Proof: a 4-workflow cold email system in use for two brands.
+- Add AI to a website, product or workflow: Gemini API, LLMs, MCP. Proof: Truzelo's MCP server lets AI assistants verify emails.
+- Build a SaaS with accounts, plans and an API: React, Next.js, Node.js, PHP. Proof: Truzelo and Fixraw, both live.
+- Build a Chrome extension: Manifest V3, side panels, AI. Proof: 11 extensions built, including AI Client Finder.
+- Make a WordPress theme, plugin or template: block themes, plugins, Elementor. Proof: 45 block themes and 10 plugins on VEXOVIX.
+- Fix a site's SEO and AI-search visibility. Proof: Fixraw took saffatit.com from 77 to 88 on 14 Dec 2026, 12 of 14 fixes confirmed.
+- Design a dashboard, landing page or UI kit. Proof: 6 dashboard UI kits, including Taskflow and Vertex Admin.
+- Build a free tool that brings in clients. Proof: ColorVix Photo Checker, 25+ checks, live.
 
 ## Portfolio
 
-- [Home](https://portfolio.sawon.tech/): selected work, services, how he works with agencies, prices and FAQ
+- [Home](https://portfolio.sawon.tech/): specialty, hire-me list, selected work, services, Lab, prices and FAQ
 - [Fixraw case study](https://portfolio.sawon.tech/fixraw.html): problem, approach and verified result of a live run
 - [All 55 projects](https://portfolio.sawon.tech/projects.html): every project with its status
 - [Case studies and videos](https://portfolio.sawon.tech/case-studies.html): screenshots and walkthroughs
@@ -22,7 +33,7 @@ Contact: shawonkhan529@gmail.com
 
 ## Live products he built
 
-- [Fixraw](https://fixraw.com): SaaS that audits a website, fixes SEO and AI-search problems in one click and proves it with a new audit. Real run on saffatit.com, 14 Dec 2026: score 77 to 88, 12 of 14 fixes confirmed.
+- [Fixraw](https://fixraw.com): SaaS that audits a website, fixes SEO and AI-search problems in one click and proves it with a new audit.
 - [Truzelo](https://truzelo.com): email verification SaaS with bulk cleaning, REST API, MCP server for AI assistants and a Chrome extension.
 - [ColorVix Photo Checker](https://colorvix.com/photo-checker/): free product-photo checker with 25+ checks.
 - [ColorVix landing page](https://colorvix.com/landing/): interactive landing page with before-and-after samples and a live retouch lab.
