@@ -402,13 +402,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media (prefers-reduced-motion:reduce){.bars i::after{transform:scaleX(calc(var(--v)/100))}}
 
 .svh{font-size:clamp(50px,8.4vw,128px);letter-spacing:-.055em;line-height:.95;max-width:12ch}
-.proof{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.proof li{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:24px 0;border-bottom:1px solid var(--line)}
-.proof h3{font-size:21px}
-.proof p{grid-column:1/-1;margin:0;color:var(--ink2);font-size:16.5px;line-height:1.55;max-width:62ch}
-.proof .st{font-size:13.5px;color:var(--greenink);background:#e7f6ee;border-radius:999px;padding:5px 12px;align-self:start;white-space:nowrap}
-.proof .st.dev{color:var(--mute);background:#efefea}
-.proof a.go{grid-column:1/-1;font-size:15px;color:var(--ink);text-underline-offset:3px}
+.svproof{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svproof li{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.svproof h3{font-size:21px}
+.svproof p{grid-column:1/-1;margin:0;color:var(--ink2);font-size:16.5px;line-height:1.55;max-width:62ch}
+.svproof .svst{font-size:13.5px;color:var(--greenink);background:#e7f6ee;border-radius:999px;padding:5px 12px;align-self:start;white-space:nowrap}
+.svproof .svst.dev{color:var(--mute);background:#efefea}
+.svproof a.svgo{grid-column:1/-1;font-size:15px;color:var(--ink);text-underline-offset:3px}
 .svfaq{border-top:1px solid var(--line)}
 .svfaq details{border-bottom:1px solid var(--line)}
 .svfaq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:19px;color:var(--ink);letter-spacing:-.015em}
@@ -417,7 +417,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .svfaq details p{padding:0 0 24px;margin:0;color:var(--ink2);max-width:62ch;font-size:16.5px;line-height:1.6}
 .svnav{margin:0 0 60px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15.5px;color:var(--mute)}
 .svnav a{color:var(--ink);text-underline-offset:3px}
-@media (max-width:900px){.proof li{grid-template-columns:1fr}.proof .st{justify-self:start}}
+@media (max-width:900px){.svproof li{grid-template-columns:1fr}.svproof .svst{justify-self:start}}
 </style>
 </head>
 <body>
@@ -446,7 +446,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   
   <div class="csnums rv"><div><strong>4</strong><span>n8n workflows in daily use at Saffat IT</span></div><div><strong>2</strong><span>brands those workflows run for</span></div><div><strong>4</strong><span>automation platforms Truzelo connects to</span></div><div><strong>1</strong><span>MCP server so AI assistants can use Truzelo</span></div></div>
   <section class="csblock"><h2 class="split">What you can hand me</h2><ul class="changes rv"><li><h3>Lead generation and outreach</h3><p>Find leads, enrich them, write a first line with AI and log every step.</p></li><li><h3>CRM and sheet sync</h3><p>Keep Google Sheets, CRMs and inboxes in step without copy and paste.</p></li><li><h3>AI steps inside a workflow</h3><p>Classify, summarise or draft text with an LLM, with checks before anything is sent.</p></li><li><h3>API and webhook integrations</h3><p>Connect a client&#x27;s tools, or your own SaaS, to n8n through its API.</p></li><li><h3>Fixes to existing workflows</h3><p>Find why a workflow stops or sends the wrong thing, and fix it.</p></li><li><h3>Hand-over</h3><p>Each workflow documented so your team can run and change it.</p></li></ul></section>
-  <section class="csblock"><h2 class="split">Work that shows it</h2><ul class="proof rv"><li><h3>n8n cold email system</h3><span class="st">In use</span><p>Four workflows that find leads, write a personal first line with an LLM, send the mail and log every step in Google Sheets, for two brands at Saffat IT.</p></li><li><h3>Truzelo integrations</h3><span class="st dev">Built</span><p>Apps that let Truzelo, an email verification SaaS I built, run inside n8n, Zapier, Make and Pipedream, plus an MCP server for AI assistants.</p><a class="go" href="https://truzelo.com">Open truzelo.com</a></li><li><h3>AI Client Finder</h3><span class="st dev">Built</span><p>A lead generation extension that uses Gemini to audit each lead&#x27;s website and prepare outreach in batches of ten for approval.</p><a class="go" href="/case-studies.html#clientfinder">Read more about AI Client Finder</a></li></ul></section>
+  <section class="csblock"><h2 class="split">Work that shows it</h2><ul class="svproof rv"><li><h3>n8n cold email system</h3><span class="svst">In use</span><p>Four workflows that find leads, write a personal first line with an LLM, send the mail and log every step in Google Sheets, for two brands at Saffat IT.</p></li><li><h3>Truzelo integrations</h3><span class="svst dev">Built</span><p>Apps that let Truzelo, an email verification SaaS I built, run inside n8n, Zapier, Make and Pipedream, plus an MCP server for AI assistants.</p><a class="svgo" href="https://truzelo.com">Open truzelo.com</a></li><li><h3>AI Client Finder</h3><span class="svst dev">Built</span><p>A lead generation extension that uses Gemini to audit each lead&#x27;s website and prepare outreach in batches of ten for approval.</p><a class="svgo" href="/case-studies.html#clientfinder">Read more about AI Client Finder</a></li></ul></section>
   <section class="csblock"><h2 class="split">How a job runs</h2><ol class="steps rv"><li><b>1</b><div><h3>Brief and NDA</h3><p>You send the workflow you need. I sign your NDA before you share client details.</p></div></li><li><b>2</b><div><h3>Fixed quote</h3><p>A written scope and a fixed price, usually within a day.</p></div></li><li><b>3</b><div><h3>Build and test</h3><p>I build in your n8n account and test with real or sample data.</p></div></li><li><b>4</b><div><h3>Hand over</h3><p>Workflow, notes and a short guide, under your agency&#x27;s name.</p></div></li></ol></section>
   <section class="csblock"><h2 class="split">Questions</h2><div class="svfaq rv"><details><summary>Can you build n8n workflows under our agency&#x27;s brand?</summary><p>Yes. I work white-label: your brand on everything, and I never contact your client unless you ask.</p></details><details><summary>Do you work in our n8n account?</summary><p>Yes. I build in your n8n Cloud or self-hosted instance, so the workflows and credentials stay with you.</p></details><details><summary>Which AI models can the workflows use?</summary><p>Gemini, models hosted on Groq, and other providers&#x27; APIs. The cold email system I built uses a Groq-hosted LLM to write first lines.</p></details><details><summary>How much does an n8n workflow cost?</summary><p>One workflow starts at $40 (USD, December 2026). Every job gets a written scope and a fixed price first.</p></details></div></section>
   <section class="csnext rv">

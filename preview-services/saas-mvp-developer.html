@@ -402,13 +402,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media (prefers-reduced-motion:reduce){.bars i::after{transform:scaleX(calc(var(--v)/100))}}
 
 .svh{font-size:clamp(50px,8.4vw,128px);letter-spacing:-.055em;line-height:.95;max-width:12ch}
-.proof{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.proof li{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:24px 0;border-bottom:1px solid var(--line)}
-.proof h3{font-size:21px}
-.proof p{grid-column:1/-1;margin:0;color:var(--ink2);font-size:16.5px;line-height:1.55;max-width:62ch}
-.proof .st{font-size:13.5px;color:var(--greenink);background:#e7f6ee;border-radius:999px;padding:5px 12px;align-self:start;white-space:nowrap}
-.proof .st.dev{color:var(--mute);background:#efefea}
-.proof a.go{grid-column:1/-1;font-size:15px;color:var(--ink);text-underline-offset:3px}
+.svproof{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svproof li{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.svproof h3{font-size:21px}
+.svproof p{grid-column:1/-1;margin:0;color:var(--ink2);font-size:16.5px;line-height:1.55;max-width:62ch}
+.svproof .svst{font-size:13.5px;color:var(--greenink);background:#e7f6ee;border-radius:999px;padding:5px 12px;align-self:start;white-space:nowrap}
+.svproof .svst.dev{color:var(--mute);background:#efefea}
+.svproof a.svgo{grid-column:1/-1;font-size:15px;color:var(--ink);text-underline-offset:3px}
 .svfaq{border-top:1px solid var(--line)}
 .svfaq details{border-bottom:1px solid var(--line)}
 .svfaq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:19px;color:var(--ink);letter-spacing:-.015em}
@@ -417,7 +417,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .svfaq details p{padding:0 0 24px;margin:0;color:var(--ink2);max-width:62ch;font-size:16.5px;line-height:1.6}
 .svnav{margin:0 0 60px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15.5px;color:var(--mute)}
 .svnav a{color:var(--ink);text-underline-offset:3px}
-@media (max-width:900px){.proof li{grid-template-columns:1fr}.proof .st{justify-self:start}}
+@media (max-width:900px){.svproof li{grid-template-columns:1fr}.svproof .svst{justify-self:start}}
 </style>
 </head>
 <body>
@@ -446,7 +446,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <figure class="csfig rv"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="addr">truzelo.com</span></div><img src="/img/truzelo-bulk.webp" alt="Truzelo bulk email verification screen" width="1244" height="784" fetchpriority="high"></div></figure>
   <div class="csnums rv"><div><strong>2</strong><span>SaaS products I built that are live today</span></div><div><strong>77 → 88</strong><span>Fixraw on a live site</span></div><div><strong>1</strong><span>REST API plus an MCP server in Truzelo</span></div><div><strong>4</strong><span>integration platforms connected</span></div></div>
   <section class="csblock"><h2 class="split">What you can hand me</h2><ul class="changes rv"><li><h3>MVP from a written scope</h3><p>The smallest version that real users can sign up for and pay for.</p></li><li><h3>Accounts, plans and billing</h3><p>Sign-up, credits or subscriptions, and a checkout from a billing provider.</p></li><li><h3>A REST API</h3><p>Keys, limits and documentation, so other tools can use the product.</p></li><li><h3>Admin panel and dashboards</h3><p>The screens your team needs to run the product.</p></li><li><h3>AI features</h3><p>An AI step inside the product, or a connector so AI assistants can use it.</p></li><li><h3>Deployment</h3><p>Docker on a VPS, with the code in your repository.</p></li></ul></section>
-  <section class="csblock"><h2 class="split">Work that shows it</h2><ul class="proof rv"><li><h3>Truzelo</h3><span class="st">Live</span><p>Email verification SaaS: live SMTP checks, bulk lists, an email finder, monitoring, a REST API, plans and billing. Runs in Docker on a VPS. Built at Saffat IT, which owns it.</p><a class="go" href="https://truzelo.com">Open truzelo.com</a></li><li><h3>Fixraw</h3><span class="st">Live</span><p>Audits a website, fixes most problems in one click and proves it with a fresh audit. A real run on saffatit.com moved the score from 77 to 88. Built at Saffat IT, which owns it.</p><a class="go" href="/fixraw.html">Read more about Fixraw</a></li><li><h3>ColorVix Photo Checker</h3><span class="st">Live</span><p>Free product photo checker with 25+ checks, a browser photo editor and an order flow, built to bring in clients for a photo editing agency.</p><a class="go" href="https://colorvix.com/photo-checker/">Open colorvix.com/photo-checker</a></li><li><h3>SAFFAT AI</h3><span class="st dev">Built</span><p>Finds companies on the public web, scores each opportunity from 0 to 100 with sources, drafts outreach and keeps leads in a built-in CRM.</p></li></ul></section>
+  <section class="csblock"><h2 class="split">Work that shows it</h2><ul class="svproof rv"><li><h3>Truzelo</h3><span class="svst">Live</span><p>Email verification SaaS: live SMTP checks, bulk lists, an email finder, monitoring, a REST API, plans and billing. Runs in Docker on a VPS. Built at Saffat IT, which owns it.</p><a class="svgo" href="https://truzelo.com">Open truzelo.com</a></li><li><h3>Fixraw</h3><span class="svst">Live</span><p>Audits a website, fixes most problems in one click and proves it with a fresh audit. A real run on saffatit.com moved the score from 77 to 88. Built at Saffat IT, which owns it.</p><a class="svgo" href="/fixraw.html">Read more about Fixraw</a></li><li><h3>ColorVix Photo Checker</h3><span class="svst">Live</span><p>Free product photo checker with 25+ checks, a browser photo editor and an order flow, built to bring in clients for a photo editing agency.</p><a class="svgo" href="https://colorvix.com/photo-checker/">Open colorvix.com/photo-checker</a></li><li><h3>SAFFAT AI</h3><span class="svst dev">Built</span><p>Finds companies on the public web, scores each opportunity from 0 to 100 with sources, drafts outreach and keeps leads in a built-in CRM.</p></li></ul></section>
   <section class="csblock"><h2 class="split">How a job runs</h2><ol class="steps rv"><li><b>1</b><div><h3>Scope</h3><p>We agree what the first version must do, and what can wait.</p></div></li><li><b>2</b><div><h3>Fixed price</h3><p>A written scope and a fixed price before any code.</p></div></li><li><b>3</b><div><h3>Build in steps</h3><p>You see working screens as they are built, not only at the end.</p></div></li><li><b>4</b><div><h3>Launch and hand over</h3><p>Deployed, with the full source code in your repository and a short guide.</p></div></li></ol></section>
   <section class="csblock"><h2 class="split">Questions</h2><div class="svfaq rv"><details><summary>Can you build a SaaS MVP for my startup?</summary><p>Yes. I have built two SaaS products that are live today, Truzelo and Fixraw, with accounts, billing and an API.</p></details><details><summary>Who owns the code?</summary><p>You do. The full source code goes into your repository at hand-over.</p></details><details><summary>Can you add a feature to an existing SaaS?</summary><p>Yes. A SaaS feature starts at $60 (USD, December 2026), with a written scope and fixed price first.</p></details><details><summary>Do you work for agencies too?</summary><p>Yes. Agencies hand me SaaS features and web apps for their clients, delivered under the agency&#x27;s brand.</p></details></div></section>
   <section class="csnext rv">
