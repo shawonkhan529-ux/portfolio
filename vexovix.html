@@ -134,7 +134,7 @@ bar.onclick=e=>{const b=e.target.closest(".f");if(!b)return;if(b.dataset.k){kind
 document.getElementById("q").oninput=e=>{q=e.target.value.toLowerCase();draw()};
 function draw(){
   const L=VX.filter(x=>(kind==="All"||x.k===kind)&&(tier==="All"||x.t===tier)&&(!q||(x.n+" "+x.c).toLowerCase().includes(q)));
-  grid.innerHTML=L.map(x=>`<article class="card"><a class="thumb" href="${x.page}" target="_blank" rel="noopener"><b class="nm">${esc(x.n)}</b><span class="badge ${x.t}">${x.t==="f"?"FREE":"PREMIUM"}</span><span class="kind">${x.k}</span></a><div class="body"><div class="cat">${esc(x.c)}</div><h3>${esc(x.n)}</h3><div class="row"><span class="price ${x.t}">${x.p?"$"+x.p:"Free"}</span><a class="go" href="${x.demo}" target="_blank" rel="noopener">See it on VEXOVIX</a></div></div></article>`).join("");
+  grid.innerHTML=L.map(x=>`<article class="card"><a class="thumb" href="${x.page}" target="_blank" rel="noopener"><b class="nm">${esc(x.n)}</b><span class="badge ${x.t}">${x.t==="f"?"FREE":"PREMIUM"}</span><span class="kind">${x.k}</span></a><div class="body"><div class="cat">${esc(x.c)}</div><h3>${esc(x.n)}</h3><div class="row"><span class="price ${x.t}">${x.p?"$"+x.p:"Free"}</span><a class="go" href="${x.page}" target="_blank" rel="noopener">See it on VEXOVIX</a></div></div></article>`).join("");
 }
 draw();
 </script>
