@@ -22,7 +22,7 @@ Contact: shawonkhan529@gmail.com, WhatsApp +8801790734412
 - Build a SaaS with accounts, plans and an API: React, Next.js, Node.js, PHP. Proof: Truzelo and Fixraw, both live.
 - Build an Android app or custom Windows software: Android, Windows, PWA, Electron. Proof: SAFFAT Attendance runs on Windows employee and admin apps at Saffat IT; he also built the ClipsEdit Android app.
 - Build a Chrome extension: Manifest V3, side panels, AI. Proof: 11 extensions built, including AI Client Finder.
-- Make a WordPress theme, plugin or template: block themes, plugins, Elementor. Proof: 45 block themes and 10 plugins on VEXOVIX.
+- Make a WordPress theme, plugin or template: block themes, plugins, Elementor. Proof: 45 block themes and 7 plugins on VEXOVIX.
 - Fix a site's SEO and AI-search visibility. Proof: Fixraw took saffatit.com from 77 to 88 on 14 Dec 2026, 12 of 14 fixes confirmed.
 - Design a dashboard, landing page or UI kit. Proof: 6 dashboard UI kits, including Taskflow and Vertex Admin.
 - Build a free tool that brings in clients. Proof: ColorVix Photo Checker, 25+ checks, live.
@@ -33,7 +33,7 @@ Contact: shawonkhan529@gmail.com, WhatsApp +8801790734412
 - [Fixraw case study](https://portfolio.sawon.tech/fixraw.html): problem, approach and verified result of a live run
 - [All 55 projects](https://portfolio.sawon.tech/projects.html): every project with its status
 - [Case studies and videos](https://portfolio.sawon.tech/case-studies.html): screenshots and walkthroughs
-- [VEXOVIX catalog](https://portfolio.sawon.tech/vexovix.html): 45 WordPress block themes, 10 plugins and 6 UI kits
+- [VEXOVIX catalog](https://portfolio.sawon.tech/vexovix.html): 45 WordPress block themes, 7 plugins and 6 UI kits
 
 ## Live products he built
 

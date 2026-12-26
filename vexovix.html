@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vexovix Product Catalog — 45 WordPress Themes, 10 Plugins, 6 UI Kits · Shawon</title>
+<title>Vexovix Product Catalog — 45 WordPress Themes, 7 Plugins, 6 UI Kits · Shawon</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='36' fill='%23ff5b3e'/%3E%3Cg transform='translate(37,27) scale(1.02)'%3E%3Cpath d='M78 10.5H34.5a19.75 19.75 0 0 0 0 39.5h15a19.75 19.75 0 0 1 0 39.5H28' fill='none' stroke='%23141216' stroke-width='21'/%3E%3Cpath d='M17 74.5h13v30H17a4 4 0 0 1-4-4v-22a4 4 0 0 1 4-4zM0 80h14v6H0zM0 93h14v6H0z' fill='%23141216'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="description" content="Every WordPress theme, plugin and dashboard UI kit I designed and developed for the Vexovix store, each with a live demo.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07090f;--panel:#0e121b;--panel2:#131926;--line:#1f2736;--text:#e8ecf4;--mut:#8a94a8;--acc:#6ee7b7;--acc2:#7fb2ff;--free:#34d399;--pro:#c4b5fd}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,21 +49,65 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--pro),var(--acc));
 .go{font-weight:600;font-size:13px;color:var(--acc)}.go:hover{text-decoration:underline}
 footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--mut);font-size:13px}
 @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.search{width:100%;margin-left:0}}
-</style>
+
+/* shared look with the home page */
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+body{font-family:Instrument,system-ui,sans-serif}
+h1,h2,h3{font-family:Bricolage,Instrument,sans-serif!important;font-weight:800;letter-spacing:-.024em}
+h3{font-weight:700;letter-spacing:-.012em}
+.btn{border-radius:12px;font-family:Instrument,sans-serif;font-weight:600}
+.lg{display:block;line-height:0;color:#fff}.lg svg{height:40px!important;width:auto!important;overflow:visible}
+.lv{overflow:visible}.lv .on{stroke-dasharray:1 2;animation:lvrun 15s linear infinite}.lv .cm{stroke-dasharray:.03 2;animation:lvcm 15s linear infinite}
+@keyframes lvrun{0%,2%{stroke-dashoffset:1.001}72%,97%{stroke-dashoffset:0}97.01%,100%{stroke-dashoffset:1.001}}
+@keyframes lvcm{0%,2%{stroke-dashoffset:.03;opacity:1}72%{stroke-dashoffset:-1;opacity:1}72.1%,100%{stroke-dashoffset:-1;opacity:0}}
+.lv .n0{animation:lvn0 15s linear infinite}@keyframes lvn0{0%,2.31%{fill:#2b2731}2.71%{fill:#fff}4.51%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(1){animation:lvl0 15s linear infinite}@keyframes lvl0{0%,2.21%{opacity:.16}2.81%,5.36%{opacity:1}6.86%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n1{animation:lvn1 15s linear infinite}@keyframes lvn1{0%,5.36%{fill:#2b2731}5.76%{fill:#fff}7.56%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(2){animation:lvl1 15s linear infinite}@keyframes lvl1{0%,5.26%{opacity:.16}5.86%,12.01%{opacity:1}13.51%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n2{animation:lvn2 15s linear infinite}@keyframes lvn2{0%,12.01%{fill:#2b2731}12.41%{fill:#fff}14.21%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(3){animation:lvl2 15s linear infinite}@keyframes lvl2{0%,11.91%{opacity:.16}12.51%,19.33%{opacity:1}20.83%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n3{animation:lvn3 15s linear infinite}@keyframes lvn3{0%,19.33%{fill:#2b2731}19.73%{fill:#fff}21.53%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(4){animation:lvl3 15s linear infinite}@keyframes lvl3{0%,19.23%{opacity:.16}19.83%,26.77%{opacity:1}28.27%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n4{animation:lvn4 15s linear infinite}@keyframes lvn4{0%,26.77%{fill:#2b2731}27.17%{fill:#fff}28.97%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(5){animation:lvl4 15s linear infinite}@keyframes lvl4{0%,26.67%{opacity:.16}27.27%,31.30%{opacity:1}32.80%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n5{animation:lvn5 15s linear infinite}@keyframes lvn5{0%,31.3%{fill:#2b2731}31.70%{fill:#fff}33.50%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(6){animation:lvl5 15s linear infinite}@keyframes lvl5{0%,31.20%{opacity:.16}31.80%,43.22%{opacity:1}44.72%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n6{animation:lvn6 15s linear infinite}@keyframes lvn6{0%,43.22%{fill:#2b2731}43.62%{fill:#fff}45.42%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(7){animation:lvl6 15s linear infinite}@keyframes lvl6{0%,43.12%{opacity:.16}43.72%,48.27%{opacity:1}49.77%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n7{animation:lvn7 15s linear infinite}@keyframes lvn7{0%,48.27%{fill:#2b2731}48.67%{fill:#fff}50.47%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(8){animation:lvl7 15s linear infinite}@keyframes lvl7{0%,48.17%{opacity:.16}48.77%,55.72%{opacity:1}57.22%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n8{animation:lvn8 15s linear infinite}@keyframes lvn8{0%,55.72%{fill:#2b2731}56.12%{fill:#fff}57.92%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(9){animation:lvl8 15s linear infinite}@keyframes lvl8{0%,55.62%{opacity:.16}56.22%,57.52%{opacity:1}59.02%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n9{animation:lvn9 15s linear infinite}@keyframes lvn9{0%,57.52%{fill:#2b2731}57.92%{fill:#fff}59.72%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(10){animation:lvl9 15s linear infinite}@keyframes lvl9{0%,57.42%{opacity:.16}58.02%,69.03%{opacity:1}70.53%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n10{animation:lvn10 15s linear infinite}@keyframes lvn10{0%,69.03%{fill:#2b2731}69.43%{fill:#fff}71.23%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(11){animation:lvl10 15s linear infinite}@keyframes lvl10{0%,68.93%{opacity:.16}69.53%,71.61%{opacity:1}73.11%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n11{animation:lvn11 15s linear infinite}@keyframes lvn11{0%,71.61%{fill:#2b2731}72.01%{fill:#fff}73.81%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(12){animation:lvl11 15s linear infinite}@keyframes lvl11{0%,71.51%{opacity:.16}72.11%,97.00%{opacity:1}98.00%,97%{opacity:.42}99%,100%{opacity:.16}}
+@media(prefers-reduced-motion:reduce){.lv .on,.lv .cm,.lv [class^=n],.lg3 li{animation:none!important}.lv .on{stroke-dashoffset:0!important}.lv .cm{opacity:0}.lv [class^=n]{fill:#38d39f!important}.lg3 li{opacity:.75!important}}:root{--bg:#141216;--panel:#211e25;--panel2:#2b2731;--line:#3b3642;--text:#fff;--mut:#bdb8c4;--acc:#ff5b3e;--acc2:#8fc4ff;--free:#38d39f;--pro:#ff8fc7}
+body{font-size:16px}.glow{display:none}
+.kick,.cs .cat,.vlabel,.cat,.kind{font-family:Instrument,sans-serif!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important;font-size:15px!important}
+.kind{font-size:13px!important}.f,.search,.badge{font-family:Instrument,sans-serif}
+.btn{min-height:46px;font-size:15.5px}.btn.pri:hover{background:#ff7a61}.btn.ghost:hover{border-color:#fff}
+h1 em{background:none;color:inherit;-webkit-text-fill-color:currentColor}
+.bar{background:#141216;backdrop-filter:none}
+.card:hover{box-shadow:none;transform:none;border-color:#8a8492}
+.thumb{aspect-ratio:16/9!important;display:flex;align-items:flex-end;padding:18px;text-decoration:none;color:#141216}.thumb .nm{font:700 clamp(24px,2.4vw,32px)/1.02 Bricolage,sans-serif;letter-spacing:-.025em}.card:nth-child(5n+1) .thumb{background:#ff5b3e}.card:nth-child(5n+2) .thumb{background:#ffc83d}.card:nth-child(5n+3) .thumb{background:#38d39f}.card:nth-child(5n+4) .thumb{background:#5aa9ff}.card:nth-child(5n) .thumb{background:#ff8fc7}.thumb .badge,.thumb .kind{background:#141216!important;color:#fff!important}</style>
 </head>
 <body>
 <div class="glow"></div>
 <header class="wrap">
   <nav>
-    <a class="logo" href="./">Shonwor<span>.</span>H</a>
+    <a class="lg" href="index.html" aria-label="Shawon, home"><svg class="lv" viewBox="0 -8 539 114" aria-hidden="true"><path d="M78 10.5H34.5a19.75 19.75 0 0 0 0 39.5h15a19.75 19.75 0 0 1 0 39.5H28" fill="none" stroke="#a34a38" stroke-width="21"/><path d="M17 74.5h13v30H17a4 4 0 0 1-4-4v-22a4 4 0 0 1 4-4zM0 80h14v6H0zM0 93h14v6H0z" fill="#a34a38"/><path transform="translate(87)" d="M5.5 100V57.7V-6.1H30V13.9Q30 17.1 29.6 22.3Q29.2 27.6 28.6 33.5Q27.9 39.4 27.2 44.8Q26.5 50.2 26.1 53.8H27.4Q28.8 41.2 32.1 33.3Q35.5 25.3 41.2 21.6Q47 17.9 55.2 17.9Q68 17.9 74.2 27Q80.5 36.2 80.5 54.7V100H55.9V55.8Q55.9 47.3 53.6 43.3Q51.4 39.4 46.2 39.4Q41.7 39.4 38 42.8Q34.4 46.2 32.2 53.6Q30 61.1 30 72.9V100ZM110.2 102.1Q104.1 102.1 98.7 100Q93.2 97.9 89.7 93.1Q86.2 88.3 86.2 80.3Q86.2 72.9 89.1 68.3Q92 63.6 96.8 60.8Q101.7 58 107.4 56.6Q113.2 55.2 118.8 54.1Q126.7 52.6 130.6 51.7Q134.6 50.8 136 49.5Q137.4 48.3 137.4 46.2Q137.4 41.8 134.2 39.5Q130.9 37.3 125.6 37.3Q122.3 37.3 119 38.5Q115.6 39.7 113.5 42.8Q111.4 45.9 111.5 51.7L89.7 50.2Q89.4 40.6 92.6 34.3Q95.8 28 101.3 24.5Q106.8 20.9 113.4 19.4Q120 17.9 126.5 17.9Q138.5 17.9 146.2 22.3Q154 26.8 157.7 35.2Q161.4 43.6 161.4 55.6V69.8Q161.4 74.8 161.4 79.9Q161.4 85 161.4 90Q161.4 95 161.4 100H140.2Q140.2 94.5 140.2 88.9Q140.2 83.3 140.2 77.1H139.3Q138.7 83.9 134.8 89.6Q130.9 95.3 124.6 98.7Q118.3 102.1 110.2 102.1ZM120.3 84.2Q122.9 84.2 125.8 83.3Q128.8 82.3 131.5 80Q134.1 77.7 135.8 73.7Q137.4 69.7 137.4 63.8V60.2L141.5 59.7Q140.3 61.7 137.5 62.9Q134.7 64.1 131.2 64.8Q127.7 65.5 124.2 66.1Q120.6 66.8 117.6 68Q114.6 69.1 112.7 71Q110.8 72.9 110.8 76.2Q110.8 80.2 113.6 82.2Q116.4 84.2 120.3 84.2ZM184.6 100 165.6 20H191.7L200.9 79.4H201.7L212 20H239.1L249.1 79.4H249.9L259.9 20H284.3L265.6 100H233.7L225.5 46.1H224.7L216.2 100ZM326.7 102.1Q315.2 102.1 306.3 97.5Q297.3 92.9 292.3 83.6Q287.3 74.2 287.3 60.2Q287.3 45.5 292.5 36.1Q297.8 26.8 306.8 22.3Q315.8 17.9 327.2 17.9Q339 17.9 347.8 22.5Q356.7 27.1 361.6 36.4Q366.6 45.8 366.6 60Q366.6 74.7 361.3 84Q356.1 93.3 347.1 97.7Q338.1 102.1 326.7 102.1ZM327.3 84.1Q332 84.1 335.2 81.4Q338.4 78.8 340 73.6Q341.7 68.5 341.7 61.4Q341.7 53.5 339.9 48.1Q338.1 42.7 334.7 39.8Q331.3 37 326.4 37Q321.9 37 318.7 39.6Q315.5 42.3 313.8 47.4Q312.2 52.6 312.2 59.8Q312.2 71.4 316.2 77.7Q320.2 84.1 327.3 84.1ZM373.8 100V54.7V20H394.6V52.6H395.8Q396.7 40.8 399.8 33.1Q402.8 25.5 408.4 21.7Q414 17.9 422.6 17.9Q435.7 17.9 442.3 26.5Q448.8 35.2 448.8 52.3V100H424.3V55.5Q424.3 47.3 421.8 43.2Q419.3 39.1 413.8 39.1Q409.3 39.1 405.8 42.3Q402.3 45.5 400.4 52.6Q398.4 59.7 398.4 71.7V100Z" fill="#77717f"/><mask id="am" maskUnits="userSpaceOnUse" x="-10" y="-20" width="570" height="140"><rect x="-1" y="70" width="32" height="40" fill="#fff"/><path class="on" pathLength="1" d="M28 89.5H49.5A19.75 19.75 0 0 0 49.5 50H34.5A19.75 19.75 0 0 1 34.5 10.5H78C92 10.5 92 -12 105 -4V98V62C109 42 120 28.5 136 28.5C149 28.5 155 38 155 54V98C156 114 188 112 206 93C220 91 231 82 236 68C237 62 234 59 226 59.5C212 61 201 62 193 68C186 73 184.5 80 187 86C190 92 197 94 206 93C220 91 231 82 236 68V54C236 36 228 27.5 212 27.5C198 27.5 188 34 187 46C188 34 198 27.5 212 27.5C228 27.5 237.5 36 237.5 54V98V54C237.5 30 252 6 265 20L287 93L312 28L337 93L359 20C364 6 384 16 396 34C389 40 386.5 49 386.5 60C386.5 80 396 93 413.5 93C431 93 441 80 441 60C441 42 432 29 413.5 29C407 29 401 30.5 396 34C401 30.5 407 29 413.5 29C424 29 432 33 436 39C448 34 456 4 473 20V98V62C477 42 484 28.5 499 28.5C515 28.5 523.5 38 523.5 54V94" fill="none" stroke="#fff" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#am)"><path d="M78 10.5H34.5a19.75 19.75 0 0 0 0 39.5h15a19.75 19.75 0 0 1 0 39.5H28" fill="none" stroke="#ff5b3e" stroke-width="21"/><path d="M17 74.5h13v30H17a4 4 0 0 1-4-4v-22a4 4 0 0 1 4-4zM0 80h14v6H0zM0 93h14v6H0z" fill="#ff5b3e"/><path transform="translate(87)" d="M5.5 100V57.7V-6.1H30V13.9Q30 17.1 29.6 22.3Q29.2 27.6 28.6 33.5Q27.9 39.4 27.2 44.8Q26.5 50.2 26.1 53.8H27.4Q28.8 41.2 32.1 33.3Q35.5 25.3 41.2 21.6Q47 17.9 55.2 17.9Q68 17.9 74.2 27Q80.5 36.2 80.5 54.7V100H55.9V55.8Q55.9 47.3 53.6 43.3Q51.4 39.4 46.2 39.4Q41.7 39.4 38 42.8Q34.4 46.2 32.2 53.6Q30 61.1 30 72.9V100ZM110.2 102.1Q104.1 102.1 98.7 100Q93.2 97.9 89.7 93.1Q86.2 88.3 86.2 80.3Q86.2 72.9 89.1 68.3Q92 63.6 96.8 60.8Q101.7 58 107.4 56.6Q113.2 55.2 118.8 54.1Q126.7 52.6 130.6 51.7Q134.6 50.8 136 49.5Q137.4 48.3 137.4 46.2Q137.4 41.8 134.2 39.5Q130.9 37.3 125.6 37.3Q122.3 37.3 119 38.5Q115.6 39.7 113.5 42.8Q111.4 45.9 111.5 51.7L89.7 50.2Q89.4 40.6 92.6 34.3Q95.8 28 101.3 24.5Q106.8 20.9 113.4 19.4Q120 17.9 126.5 17.9Q138.5 17.9 146.2 22.3Q154 26.8 157.7 35.2Q161.4 43.6 161.4 55.6V69.8Q161.4 74.8 161.4 79.9Q161.4 85 161.4 90Q161.4 95 161.4 100H140.2Q140.2 94.5 140.2 88.9Q140.2 83.3 140.2 77.1H139.3Q138.7 83.9 134.8 89.6Q130.9 95.3 124.6 98.7Q118.3 102.1 110.2 102.1ZM120.3 84.2Q122.9 84.2 125.8 83.3Q128.8 82.3 131.5 80Q134.1 77.7 135.8 73.7Q137.4 69.7 137.4 63.8V60.2L141.5 59.7Q140.3 61.7 137.5 62.9Q134.7 64.1 131.2 64.8Q127.7 65.5 124.2 66.1Q120.6 66.8 117.6 68Q114.6 69.1 112.7 71Q110.8 72.9 110.8 76.2Q110.8 80.2 113.6 82.2Q116.4 84.2 120.3 84.2ZM184.6 100 165.6 20H191.7L200.9 79.4H201.7L212 20H239.1L249.1 79.4H249.9L259.9 20H284.3L265.6 100H233.7L225.5 46.1H224.7L216.2 100ZM326.7 102.1Q315.2 102.1 306.3 97.5Q297.3 92.9 292.3 83.6Q287.3 74.2 287.3 60.2Q287.3 45.5 292.5 36.1Q297.8 26.8 306.8 22.3Q315.8 17.9 327.2 17.9Q339 17.9 347.8 22.5Q356.7 27.1 361.6 36.4Q366.6 45.8 366.6 60Q366.6 74.7 361.3 84Q356.1 93.3 347.1 97.7Q338.1 102.1 326.7 102.1ZM327.3 84.1Q332 84.1 335.2 81.4Q338.4 78.8 340 73.6Q341.7 68.5 341.7 61.4Q341.7 53.5 339.9 48.1Q338.1 42.7 334.7 39.8Q331.3 37 326.4 37Q321.9 37 318.7 39.6Q315.5 42.3 313.8 47.4Q312.2 52.6 312.2 59.8Q312.2 71.4 316.2 77.7Q320.2 84.1 327.3 84.1ZM373.8 100V54.7V20H394.6V52.6H395.8Q396.7 40.8 399.8 33.1Q402.8 25.5 408.4 21.7Q414 17.9 422.6 17.9Q435.7 17.9 442.3 26.5Q448.8 35.2 448.8 52.3V100H424.3V55.5Q424.3 47.3 421.8 43.2Q419.3 39.1 413.8 39.1Q409.3 39.1 405.8 42.3Q402.3 45.5 400.4 52.6Q398.4 59.7 398.4 71.7V100Z" fill="#fff"/></g><path class="cm" pathLength="1" d="M28 89.5H49.5A19.75 19.75 0 0 0 49.5 50H34.5A19.75 19.75 0 0 1 34.5 10.5H78C92 10.5 92 -12 105 -4V98V62C109 42 120 28.5 136 28.5C149 28.5 155 38 155 54V98C156 114 188 112 206 93C220 91 231 82 236 68C237 62 234 59 226 59.5C212 61 201 62 193 68C186 73 184.5 80 187 86C190 92 197 94 206 93C220 91 231 82 236 68V54C236 36 228 27.5 212 27.5C198 27.5 188 34 187 46C188 34 198 27.5 212 27.5C228 27.5 237.5 36 237.5 54V98V54C237.5 30 252 6 265 20L287 93L312 28L337 93L359 20C364 6 384 16 396 34C389 40 386.5 49 386.5 60C386.5 80 396 93 413.5 93C431 93 441 80 441 60C441 42 432 29 413.5 29C407 29 401 30.5 396 34C401 30.5 407 29 413.5 29C424 29 432 33 436 39C448 34 456 4 473 20V98V62C477 42 484 28.5 499 28.5C515 28.5 523.5 38 523.5 54V94" fill="none" stroke="#141216" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="cm" pathLength="1" d="M28 89.5H49.5A19.75 19.75 0 0 0 49.5 50H34.5A19.75 19.75 0 0 1 34.5 10.5H78C92 10.5 92 -12 105 -4V98V62C109 42 120 28.5 136 28.5C149 28.5 155 38 155 54V98C156 114 188 112 206 93C220 91 231 82 236 68C237 62 234 59 226 59.5C212 61 201 62 193 68C186 73 184.5 80 187 86C190 92 197 94 206 93C220 91 231 82 236 68V54C236 36 228 27.5 212 27.5C198 27.5 188 34 187 46C188 34 198 27.5 212 27.5C228 27.5 237.5 36 237.5 54V98V54C237.5 30 252 6 265 20L287 93L312 28L337 93L359 20C364 6 384 16 396 34C389 40 386.5 49 386.5 60C386.5 80 396 93 413.5 93C431 93 441 80 441 60C441 42 432 29 413.5 29C407 29 401 30.5 396 34C401 30.5 407 29 413.5 29C424 29 432 33 436 39C448 34 456 4 473 20V98V62C477 42 484 28.5 499 28.5C515 28.5 523.5 38 523.5 54V94" fill="none" stroke="#38d39f" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn ghost" href="./">← All 44 projects</a>
-      <a class="btn pri" href="index.html#contact">Send a brief →</a>
+      <a class="btn ghost" href="projects.html">All 55 projects</a>
+      <a class="btn pri" href="index.html#contact">Send a brief</a>
     </div>
   </nav>
   <section class="hero">
     <div class="kick">Vexovix theme store · developed by me</div>
-    <h1>45 WordPress themes, 10 plugins and 6 dashboard UI kits, <em>each with a live demo.</em></h1>
+    <h1>45 WordPress themes, 7 plugins and 6 dashboard UI kits, <em>each with a live demo.</em></h1>
     <p class="lead">I designed and developed this full product catalog for Vexovix, my company's theme store. Every item is a working WordPress block theme, plugin or HTML UI kit. Open any demo to try the real thing in your browser.</p>
     <div class="stats">
       <div class="stat"><b id="nT">45</b><span>WordPress block themes</span></div>
@@ -71,7 +115,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--mut);fon
       <div class="stat"><b id="nK">6</b><span>dashboard UI kits</span></div>
       <div class="stat"><b id="nF">17</b><span>free items</span></div>
     </div>
-    <div class="note"><b>Ownership note:</b> The Vexovix store and its products belong to Saffat IT Firm. I am the designer and developer. The previews and demos below are loaded live from vexovix.com.</div>
+    <div class="note"><b>Ownership note:</b> The Vexovix store and its products belong to Saffat IT Firm. I am the designer and developer. The live demos are on vexovix.com.</div>
   </section>
 </header>
 <div class="bar"><div class="wrap" id="bar"></div></div>
@@ -90,7 +134,7 @@ bar.onclick=e=>{const b=e.target.closest(".f");if(!b)return;if(b.dataset.k){kind
 document.getElementById("q").oninput=e=>{q=e.target.value.toLowerCase();draw()};
 function draw(){
   const L=VX.filter(x=>(kind==="All"||x.k===kind)&&(tier==="All"||x.t===tier)&&(!q||(x.n+" "+x.c).toLowerCase().includes(q)));
-  grid.innerHTML=L.map(x=>`<article class="card"><a class="thumb" href="${x.demo}" target="_blank" rel="noopener"><img src="${x.img}" alt="${esc(x.n)} preview" loading="lazy" referrerpolicy="no-referrer"><span class="badge ${x.t}">${x.t==="f"?"FREE":"PREMIUM"}</span><span class="kind">${x.k}</span></a><div class="body"><div class="cat">${esc(x.c)}</div><h3>${esc(x.n)}</h3><div class="row"><span class="price ${x.t}">${x.p?"$"+x.p:"Free"}</span><a class="go" href="${x.demo}" target="_blank" rel="noopener">Live demo ↗</a></div></div></article>`).join("");
+  grid.innerHTML=L.map(x=>`<article class="card"><a class="thumb" href="${x.page}" target="_blank" rel="noopener"><b class="nm">${esc(x.n)}</b><span class="badge ${x.t}">${x.t==="f"?"FREE":"PREMIUM"}</span><span class="kind">${x.k}</span></a><div class="body"><div class="cat">${esc(x.c)}</div><h3>${esc(x.n)}</h3><div class="row"><span class="price ${x.t}">${x.p?"$"+x.p:"Free"}</span><a class="go" href="${x.demo}" target="_blank" rel="noopener">See it on VEXOVIX</a></div></div></article>`).join("");
 }
 draw();
 </script>
