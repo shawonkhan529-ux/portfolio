@@ -2,7 +2,7 @@
 
 ### 👉 [Open the portfolio: 55 projects, live products and case studies](https://portfolio.sawon.tech/)
 
-Web and software developer from Bangladesh. For 8 years I've designed and built software at **Saffat IT** for international clients, mostly in the US and UK: SaaS products, Chrome extensions, WordPress themes and plugins, n8n automations, AI tools, office software and websites. I do both the UI/UX design and the code, and I deploy what I build.
+Web and software developer from Bangladesh. I've worked at **Saffat IT** for 8 years, first in photo and video editing, and now I design and build software for international clients, mostly in the US and UK: SaaS products, Chrome extensions, WordPress themes and plugins, n8n automations, AI tools, office software and websites. I do both the UI/UX design and the code, and I deploy what I build.
 
 > **Ownership note:** I am the developer of these projects. Company products (Truzelo, Fixraw, ColorVix, ClipsEdit, Pixret, VEXOVIX, Saffat IT) belong to Saffat IT and its brands. This repository holds my portfolio site, not their private source code.
 
@@ -20,6 +20,23 @@ Web and software developer from Bangladesh. For 8 years I've designed and built 
 | **LeadRadar Pro** | Lead-generation Chrome extension with signed licence keys | [saffatit.com/lead](https://saffatit.com/lead/) |
 
 ▶ [Case studies with screenshots and two video walkthroughs](https://portfolio.sawon.tech/case-studies.html)
+
+## Articles
+
+- [How to validate AI output in n8n and add human approval](https://portfolio.sawon.tech/blog/validate-ai-output-n8n.html)
+- [How to calculate idle time in employee tracking software](https://portfolio.sawon.tech/blog/idle-time-employee-tracking-software.html)
+- [Email verification results: what valid, catch-all and unknown mean](https://portfolio.sawon.tech/blog/email-verification-results-explained.html)
+- [MCP tool design: 6 rules so AI assistants pick the right tool](https://portfolio.sawon.tech/blog/mcp-tool-design.html)
+- [How to stop duplicate webhooks, orders and form entries](https://portfolio.sawon.tech/blog/stop-duplicate-webhooks.html)
+- [How to check product photos for a white background and size](https://portfolio.sawon.tech/blog/product-photo-white-background-check.html)
+- [WooCommerce checkout validation not working? Check the block](https://portfolio.sawon.tech/blog/woocommerce-checkout-block-validation.html)
+- [Chrome extension permissions: how to ask for less](https://portfolio.sawon.tech/blog/chrome-extension-permissions.html)
+- [Can ChatGPT read your website? Check what AI crawlers get](https://portfolio.sawon.tech/blog/can-ai-crawlers-read-your-website.html)
+- [How to check a Reel, Short or TikTok video before you post it](https://portfolio.sawon.tech/blog/check-vertical-video-before-posting.html)
+- [How to quality check a batch of product photos before delivery](https://portfolio.sawon.tech/blog/product-photo-batch-quality-check.html)
+- [WordPress block themes for clients: easy to edit, hard to break](https://portfolio.sawon.tech/blog/wordpress-block-theme-client-editing.html)
+
+All of them are on [the blog](https://portfolio.sawon.tech/blog/). Some are also on [dev.to](https://dev.to/sawon_akhonnisho_39cb825).
 
 ## What I build
 
