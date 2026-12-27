@@ -302,6 +302,7 @@ footer p{color:#a5a0ac;font-size:15px;max-width:70ch}
 @media(prefers-reduced-motion:reduce){.lg3 .l3{transition:none}}
 @media(prefers-reduced-motion:reduce){.lv .on,.lv .cm,.lv [class^=n],.lg3 li{animation:none!important}.lv .on{stroke-dashoffset:0!important}.lv .cm{opacity:0}.lv [class^=n]{fill:#38d39f!important}.lg3 li{opacity:.75!important}}.ways{display:flex;flex-wrap:wrap}.ways a{flex:1 1 100%}.ways a:nth-child(n+3){flex:1 1 calc(50% - 5px)}
 @media(max-width:1079px) and (min-width:761px),(max-width:440px){.ways a:nth-child(n+3){flex-basis:100%}}
+.err a{color:inherit}.sent:not(:empty){background:#d7f7ea;color:#0b4a35;font-weight:600;border-radius:10px;padding:14px 16px;margin-bottom:12px}form .btn[disabled]{opacity:.6;cursor:default}
 </style>
 <link rel="stylesheet" href="./nav.css">
 <style>.open1{text-underline-offset:.12em;text-decoration-thickness:.07em}.open1:hover{color:var(--coral)}@media(max-width:420px){.hero h1{font-size:10.2vw}}</style>
@@ -495,9 +496,11 @@ footer p{color:#a5a0ac;font-size:15px;max-width:70ch}
     <div class="fr"><label>Your name<input id="f-name" name="name" autocomplete="name" required></label><label>Work email<input id="f-email" name="email" type="email" autocomplete="email" required></label></div>
     <div class="fr"><label>Agency or company<input id="f-company" name="company" autocomplete="organization"></label><label>Deadline<input id="f-deadline" name="deadline" placeholder="e.g. 20 January"></label></div>
     <label>What needs building?<textarea id="f-brief" name="brief" required placeholder="The client, the feature, links to designs or the current site"></textarea></label>
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <button class="btn main" type="submit">Send the brief</button>
     <p class="err" id="briefErr" role="alert"></p>
-    <p class="fnote">Opens your email app with the brief filled in.</p>
+    <p class="sent" id="briefOk" role="status"></p>
+    <p class="fnote">Sent to my inbox through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>, which is set to delete its copy after 7 days. I use your details only to answer you.</p>
    </form>
   </div>
  </div>
@@ -719,8 +722,15 @@ const clock=$('clock'),tick=()=>{clock.textContent=new Intl.DateTimeFormat('en-U
 $('brief').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=k=>f.elements[k].value.trim(),err=$('briefErr');
  if(!v('name')||!v('email')||!v('brief')){err.textContent='Add your name, work email and what needs building.';return}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))){err.textContent='Check the email address.';return}
- err.textContent='';const body=`Name: ${v('name')}\nEmail: ${v('email')}\nAgency: ${v('company')}\nDeadline: ${v('deadline')}\n\n${v('brief')}`;
- location.href='mailto:shawonkhan529@gmail.com?subject='+encodeURIComponent('Brief from '+(v('company')||v('name')))+'&body='+encodeURIComponent(body)});
+ err.textContent='';const body=`Name: ${v('name')}\nEmail: ${v('email')}\nAgency: ${v('company')}\nDeadline: ${v('deadline')}\n\n${v('brief')}`,subject='Brief from '+(v('company')||v('name'));
+ if(f.elements.botcheck.checked)return;
+ const btn=f.querySelector('[type=submit]'),ok=$('briefOk'),stop=new AbortController(),clock=setTimeout(()=>stop.abort(),20000);
+ btn.disabled=true;btn.textContent='Sending';ok.textContent='';
+ sendBrief({access_key:'f5ab65f2-bd89-4fa7-9407-564cab2d6eab',subject,from_name:'portfolio.sawon.tech',name:v('name'),email:v('email'),company:v('company'),deadline:v('deadline'),message:v('brief')},stop.signal)
+ .then(()=>{ok.textContent='Thank you, '+v('name')+'. Your brief is sent. I will answer at '+v('email')+'.';f.reset()})
+ .catch(()=>{const a=document.createElement('a');a.href='mailto:shawonkhan529@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);a.textContent='Send it from your email app';err.append("I couldn't confirm that your brief was sent. Your text is still here. ",a,'.')})
+ .finally(()=>{clearTimeout(clock);btn.disabled=false;btn.textContent='Send the brief'})});
+async function sendBrief(data,signal){const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal}),j=await r.json();if(!r.ok||!j.success)throw 0}
 }
 
 /* ---- the big name turns a little with the mouse; the workflow in it is plain CSS ---- */
