@@ -1,0 +1,101 @@
+import { randomUUID } from 'node:crypto';
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { z } from 'zod';
+
+// Made-up data, so you can run this without any account or key.
+const invoices = new Map([
+  ['INV-7', { customer: 'Example Ltd', total: 120, status: 'unpaid' }],
+  ['INV-8', { customer: 'Sample Co', total: 80, status: 'paid' }],
+]);
+const reports = new Map();
+
+const server = new McpServer({ name: 'mcp-tool-patterns', version: '1.0.0' });
+
+// Every tool answers the same way: text for the model, plus the same data as fields.
+const answer = (data) => ({
+  content: [{ type: 'text', text: JSON.stringify(data) }],
+  structuredContent: data,
+});
+
+server.registerTool(
+  'get_invoice',
+  {
+    title: 'Get invoice',
+    description:
+      'Look up one invoice by its number. Use this before you say whether an invoice is paid. ' +
+      'Free, changes nothing. Returns status (paid, unpaid or not_found), the total in USD and the next step.',
+    inputSchema: { invoice_id: z.string().max(20).describe('Invoice number, e.g. INV-7') },
+    outputSchema: {
+      status: z.enum(['paid', 'unpaid', 'not_found']),
+      total: z.number().optional(),
+      next_step: z.string(),
+    },
+    annotations: { readOnlyHint: true },
+  },
+  async ({ invoice_id }) => {
+    const found = invoices.get(invoice_id);
+    if (!found) {
+      return answer({
+        status: 'not_found',
+        next_step: 'Ask the user to check the invoice number. Do not guess another one.',
+      });
+    }
+    return answer({
+      status: found.status,
+      total: found.total,
+      next_step: found.status === 'unpaid' ? 'Ask the user before sending a reminder.' : 'Nothing to do.',
+    });
+  },
+);
+
+server.registerTool(
+  'start_report',
+  {
+    title: 'Start report',
+    description:
+      'Start a yearly invoice report in the background. Returns a job_id at once, not the report. ' +
+      'Then call get_report with that job_id.',
+    inputSchema: { year: z.number().int().min(2000).max(2100).describe('Four-digit year, e.g. 2026') },
+    outputSchema: { job_id: z.string(), next_step: z.string() },
+    annotations: { readOnlyHint: false, destructiveHint: false },
+  },
+  async ({ year }) => {
+    const job_id = randomUUID();
+    const seconds = Number(process.env.REPORT_SECONDS ?? 3);
+    reports.set(job_id, { year, readyAt: Date.now() + seconds * 1000 });
+    return answer({ job_id, next_step: 'Call get_report with this job_id in a few seconds.' });
+  },
+);
+
+server.registerTool(
+  'get_report',
+  {
+    title: 'Get report',
+    description:
+      'Get the progress or the result of a report by its job_id from start_report. ' +
+      'Returns state (working, done or not_found). When it is working, wait before you ask again.',
+    inputSchema: { job_id: z.string().max(64).describe('The job_id that start_report returned') },
+    outputSchema: {
+      state: z.enum(['working', 'done', 'not_found']),
+      invoices: z.number().optional(),
+      unpaid_total: z.number().optional(),
+      next_step: z.string(),
+    },
+    annotations: { readOnlyHint: true },
+  },
+  async ({ job_id }) => {
+    const job = reports.get(job_id);
+    if (!job) return answer({ state: 'not_found', next_step: 'Start a new report with start_report.' });
+    if (Date.now() < job.readyAt) return answer({ state: 'working', next_step: 'Wait a few seconds, then ask again.' });
+    const all = [...invoices.values()];
+    return answer({
+      state: 'done',
+      invoices: all.length,
+      unpaid_total: all.filter((i) => i.status === 'unpaid').reduce((sum, i) => sum + i.total, 0),
+      next_step: 'Tell the user the totals.',
+    });
+  },
+);
+
+await server.connect(new StdioServerTransport());

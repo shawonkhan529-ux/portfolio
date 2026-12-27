@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import { after, before, test } from 'node:test';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { fileURLToPath } from 'node:url';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+
+const client = new Client({ name: 'test', version: '1.0.0' });
+const call = (name, args) => client.callTool({ name, arguments: args });
+
+before(() =>
+  client.connect(
+    new StdioClientTransport({
+      command: process.execPath,
+      args: [fileURLToPath(new URL('./server.mjs', import.meta.url))],
+      env: { REPORT_SECONDS: '0.3' },
+    }),
+  ),
+);
+after(() => client.close());
+
+test('every tool says when to use it and what it returns', async () => {
+  const { tools } = await client.listTools();
+  assert.deepEqual(tools.map((t) => t.name).sort(), ['get_invoice', 'get_report', 'start_report']);
+  for (const tool of tools) {
+    assert.match(tool.description, /Returns/);
+    assert.ok(tool.description.length < 300, `${tool.name} is too long`);
+    for (const input of Object.values(tool.inputSchema.properties)) assert.ok(input.description);
+  }
+});
+
+test('an unknown invoice is an answer with a next step, not an error', async () => {
+  const result = await call('get_invoice', { invoice_id: 'INV-99' });
+  assert.equal(result.isError, undefined);
+  assert.equal(result.structuredContent.status, 'not_found');
+  assert.match(result.structuredContent.next_step, /Do not guess/);
+});
+
+test('a wrong input is refused with a reason the model can read', async () => {
+  const result = await call('get_invoice', { invoice_id: 7 });
+  assert.equal(result.isError, true);
+  assert.match(result.content[0].text, /expected string/);
+});
+
+test('long work returns a job_id first and the result later', async () => {
+  const { structuredContent: job } = await call('start_report', { year: 2026 });
+  assert.equal((await call('get_report', { job_id: job.job_id })).structuredContent.state, 'working');
+  await sleep(400);
+  const done = (await call('get_report', { job_id: job.job_id })).structuredContent;
+  assert.deepEqual([done.state, done.invoices, done.unpaid_total], ['done', 2, 120]);
+});
