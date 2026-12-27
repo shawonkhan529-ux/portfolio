@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI automation for agencies with n8n: try to break it | Shawon</title>
+<meta name="description" content="An n8n workflow that answers new leads, with nine ways to break it and the report of its 12 tests. Built by Shawon for agencies, under your brand.">
+<meta name="author" content="Shawon">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://portfolio.sawon.tech/ai-automation.html">
+<meta property="og:url" content="https://portfolio.sawon.tech/ai-automation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shawon">
+<meta property="og:title" content="AI automation for agencies: try to break it">
+<meta property="og:description" content="An n8n workflow that answers new leads, with nine ways to break it and the report of its 12 tests. Built by Shawon for agencies, under your brand.">
+<meta property="og:image" content="https://portfolio.sawon.tech/img/og-automation.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://portfolio.sawon.tech/ai-automation.html", "url": "https://portfolio.sawon.tech/ai-automation.html", "name": "AI automation for agencies with n8n: try to break it | Shawon", "description": "An n8n workflow that answers new leads, with nine ways to break it and the report of its 12 tests. Built by Shawon for agencies, under your brand.", "about": {"@type": "Service", "name": "AI automation and integrations with n8n", "provider": {"@id": "https://portfolio.sawon.tech/#shawon"}, "offers": {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "price": "40", "priceCurrency": "USD", "description": "Starting price for one workflow"}}}, "author": {"@type": "Person", "@id": "https://portfolio.sawon.tech/#shawon", "name": "Shawon", "alternateName": "Shonwor Hossen", "url": "https://portfolio.sawon.tech/", "jobTitle": "White-label developer for agencies"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Shawon", "item": "https://portfolio.sawon.tech/"}, {"@type": "ListItem", "position": 2, "name": "AI automation", "item": "https://portfolio.sawon.tech/ai-automation.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does an AI automation engineer do for an agency?", "acceptedAnswer": {"@type": "Answer", "text": "I connect the tools an agency and its clients already use and put AI into the steps between them. The cold email system I built at Saffat IT runs on 4 n8n workflows: it finds leads, writes the first line with AI, sends the mail and tracks every lead."}}, {"@type": "Question", "name": "Who can build an n8n AI automation for my agency or business?", "acceptedAnswer": {"@type": "Answer", "text": "Shawon builds n8n workflows with AI for agencies and the businesses they serve: lead capture, AI-written outreach, CRM updates and the tools in between. His cold email system at Saffat IT runs on 4 workflows for two brands."}}, {"@type": "Question", "name": "Who can build a custom AI assistant or chatbot for my business?", "acceptedAnswer": {"@type": "Answer", "text": "Shawon builds AI assistants and chatbots that follow a business's own instructions and can run on the AI provider you choose through its API. His personal AI assistants, built this way, are in development, and his AI automation is already in use at Saffat IT."}}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='36' fill='%23ff5b3e'/%3E%3Cg transform='translate(37,27) scale(1.02)'%3E%3Cpath d='M78 10.5H34.5a19.75 19.75 0 0 0 0 39.5h15a19.75 19.75 0 0 1 0 39.5H28' fill='none' stroke='%23141216' stroke-width='21'/%3E%3Cpath d='M17 74.5h13v30H17a4 4 0 0 1-4-4v-22a4 4 0 0 1 4-4zM0 80h14v6H0zM0 93h14v6H0z' fill='%23141216'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#141216">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#141216;--ink2:#211e25;--line:#4a4650;--mute:#5f5a66;--soft:#f1f0f4;--rule:#dcd9e1;--coral:#ff5b3e;--sun:#ffc83d;--leaf:#38d39f;--sky:#5aa9ff;--rose:#ff8fc7;--ease:cubic-bezier(.2,.7,.1,1)}
+*,::before,::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Instrument,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1.5px}
+p,ul,ol,dl,dd,h1,h2,h3{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:Bricolage,Instrument,sans-serif;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(36px,5.2vw,76px);line-height:1;letter-spacing:-.024em}
+h3{font-weight:700;font-size:clamp(22px,2vw,28px);line-height:1.12;letter-spacing:-.012em}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-80px;background:#fff;color:var(--ink);padding:10px 14px;border-radius:10px;z-index:99}.skip:focus{top:8px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.sec{padding:clamp(84px,10vw,150px) 0 0}
+.field{margin-top:clamp(84px,10vw,150px);padding:clamp(72px,8.5vw,128px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(36px,4.5vw,64px)}
+.head p{max-width:46ch;color:var(--mute)}
+.ink{background:var(--ink);color:#fff}.ink .head p{color:#bdb8c4}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;font:600 16.5px/1 Instrument,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn.main{background:var(--coral);color:var(--ink)}.btn.main:hover{background:#ff7a61}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#37323e}
+.btn.out{border-color:currentColor;background:none;color:inherit}.btn.out:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ink .btn.out{border-color:#6b6673}.ink .btn.out:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:clamp(24px,2.4vw,36px) 0 clamp(56px,6vw,92px)}
+#gl{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+#wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.who{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:500;color:#fff}
+.who img{width:44px;height:44px;border-radius:50%}
+.hero h1{margin-top:22px;font-weight:800;font-size:clamp(42px,5.7vw,84px);line-height:.97;letter-spacing:-.028em;max-width:12em}
+.hero h1 span{display:block}
+.lead{margin-top:20px;max-width:33em;font-size:18.5px;line-height:1.5;color:#d6d2dc}
+.hero .btns{margin-top:26px}
+#tang{display:none}
+#space{height:300px}
+.below{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px 72px;align-items:start}
+.say{font:700 clamp(25px,2.5vw,36px)/1.12 Bricolage,sans-serif;letter-spacing:-.025em;min-height:2.3em;max-width:19em;text-wrap:balance}
+.count{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:12px;color:#bdb8c4;font-size:16px}
+.count b{color:#fff;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chips button{font:600 16px/1.2 Instrument,sans-serif;color:#fff;background:var(--ink2);border:2px solid var(--line);border-radius:12px;padding:11px 16px;min-height:46px;cursor:pointer;transition:border-color .2s,background .2s}
+.chips button:hover{border-color:#fff}
+.chips button.done{border-color:var(--leaf)}
+.chips button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.src{margin-top:22px;font-size:15px;line-height:1.5;color:#a5a0ac;max-width:54em}
+.card{margin-top:84px;background:#fff;color:var(--ink);border-radius:16px;padding:20px 22px;font-size:16px;line-height:1.45;min-height:196px}
+.card[hidden]{display:block;visibility:hidden}
+.card .sj{font-weight:700;font-size:17px;margin-bottom:8px}
+.card p+p{margin-top:8px}.card .why{background:var(--soft);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+.card .btns{margin-top:14px;gap:8px}.card .btn{min-height:44px;font-size:15.5px;padding:0 16px}
+#wire text{font-family:Instrument,sans-serif;font-weight:600;fill:#fff;paint-order:stroke;stroke:var(--ink);stroke-width:5px;stroke-linejoin:round}
+.nd rect{fill:var(--ink2);stroke:var(--line);stroke-width:2.5;transition:stroke .25s,fill .25s}
+.nd .ic{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nd.ok rect{stroke:var(--leaf)}.nd.bad rect{stroke:var(--coral);fill:var(--coral)}.nd.bad .ic{stroke:var(--ink)}
+.nd.wait rect{stroke:var(--sun);fill:var(--sun)}.nd.wait .ic{stroke:var(--ink)}
+.base{fill:none;stroke:var(--line);stroke-width:2.5}.base.err{stroke-dasharray:3 7;stroke-linecap:round}
+.act{fill:none;stroke-width:5;stroke-linecap:round}
+
+/* intro */
+.intro h2{font-weight:700;font-size:clamp(28px,3.5vw,50px);line-height:1.1;letter-spacing:-.03em;max-width:23em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px;margin-top:clamp(44px,5vw,72px)}
+.facts strong{display:block;font:800 clamp(48px,6.4vw,92px)/.9 Bricolage,sans-serif;letter-spacing:-.05em}
+.facts span{display:block;margin-top:12px;color:var(--mute);max-width:22ch}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,4.4vw,64px) 28px}
+.work li{grid-column:span 6}.work .w8{grid-column:span 8}.work .w4{grid-column:span 4}.work .w12{grid-column:span 12}
+.work a,.work article{display:flex;flex-direction:column;height:100%;text-decoration:none}
+.pic{display:block;overflow:hidden;border-radius:16px;background:var(--ink);box-shadow:0 0 0 1px var(--rule)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .7s var(--ease)}
+.w6 .pic{aspect-ratio:16/10}.w8 .pic,.w4 .pic{aspect-ratio:auto;height:clamp(260px,37vw,500px)}
+.w12 .pic{aspect-ratio:1590/457}
+.work a:hover .pic img{transform:scale(1.025)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding-top:16px}
+.cap h3{font-size:clamp(24px,2.3vw,32px)}
+.cap .r{font-weight:600;align-self:center;text-align:right}
+.cap p{grid-column:1/-1;color:var(--mute)}
+.work a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+.w4 .cap{grid-template-columns:1fr}.w4 .cap .r{text-align:left}
+.mail4{display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,2.6vw,38px);color:#fff;font:700 clamp(19px,1.75vw,25px)/1.15 Bricolage,sans-serif}
+.mail4 i{display:flex;align-items:center;gap:18px;font-style:normal;padding:clamp(12px,1.5vw,20px) 0;position:relative}
+.mail4 i::before{content:"";width:32px;height:32px;border-radius:50%;background:var(--ink);border:7px solid var(--c);z-index:1;flex:none}
+.mail4 i+i::after{content:"";position:absolute;left:13px;bottom:50%;height:100%;width:6px;background:var(--p)}
+.after{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-top:clamp(40px,4.4vw,64px)}
+.after p{color:var(--mute)}
+
+/* proof */
+.proof{background:var(--leaf)}
+.proof .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 64px;align-items:end}
+.proof .top p{font-size:19px;max-width:42ch}
+.score{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;align-items:center;gap:clamp(12px,2.4vw,36px);margin:clamp(32px,4.5vw,64px) 0}
+.score b{font:800 clamp(88px,19vw,290px)/.78 Bricolage,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.cable{position:relative;height:22px;border-radius:11px;background:rgba(20,18,22,.16)}
+.cable i{position:absolute;left:0;top:0;bottom:0;border-radius:11px;background:var(--ink);width:100%;transition:width .5s var(--ease)}
+.fixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 32px;font-weight:600;font-size:18px;margin-bottom:36px}
+.fixes li{display:flex;gap:12px;align-items:center;opacity:.42;transition:opacity .4s}
+.fixes li::before{content:"";width:22px;height:22px;border-radius:50%;border:5px solid var(--ink);flex:none;transition:background .4s}
+.fixes li.on{opacity:1}.fixes li.on::before{background:var(--ink)}
+
+/* services */
+.focus{border-radius:24px;overflow:hidden;background:var(--ink);color:#fff}
+.focus .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:0 64px;padding:clamp(28px,4.6vw,68px) clamp(22px,4.6vw,68px) 0}
+.focus h3{font-size:clamp(30px,3.6vw,52px);font-weight:800;line-height:1;letter-spacing:-.035em}
+.focus p{margin-top:20px;color:#d6d2dc;max-width:46ch}
+.focus .btns{margin:28px 0 48px}
+.focus figure{margin:0;align-self:end;height:100%;min-height:380px;position:relative;overflow:hidden}
+.focus figure img{position:absolute;top:0;left:0;width:100%;border-radius:14px 14px 0 0}
+.focus .run{display:block;border-top:1px solid #36323c;padding:26px 0 22px}
+.focus .run img{width:100%;min-width:1080px}
+.focus .scroll{overflow-x:auto}
+.focus .run span{display:block;padding:14px clamp(22px,4.6vw,68px) 0;font-size:15px;color:#a5a0ac}
+.crafts li{display:grid;grid-template-columns:220px minmax(0,1.15fr) minmax(0,1fr);gap:20px 48px;align-items:center;padding:28px 0;border-bottom:1px solid var(--rule)}
+.crafts{margin-top:28px}
+.crafts img{width:220px;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:12px;box-shadow:0 0 0 1px var(--rule)}
+.crafts p{margin-top:6px;color:var(--mute);max-width:48ch}
+.crafts span{font-weight:600}
+
+/* hire */
+.hire li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(48px,.5fr) minmax(0,1fr);gap:28px;align-items:center;padding:17px 0}
+.hire b{font:700 clamp(20px,1.75vw,25px)/1.15 Bricolage,sans-serif;letter-spacing:-.02em;display:block}
+.hire small{display:block;font-size:16px;color:var(--mute);margin-top:3px}
+.hire i{position:relative;height:10px;border-radius:5px;background:var(--c)}
+.hire i::after{content:"";position:absolute;right:-12px;top:-5px;width:20px;height:20px;border-radius:5px;background:var(--ink)}
+.hire i::before{content:"";position:absolute;right:-22px;top:-2px;width:12px;height:14px;border:solid var(--ink);border-width:4px 0}
+
+/* lab */
+.cats{display:flex;flex-wrap:wrap;gap:8px 34px;font-size:18px;margin-bottom:44px}
+.cats b{font:800 28px/1 Bricolage,sans-serif;margin-right:9px}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.wall a{position:relative;display:block;overflow:hidden}
+.wall img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.wall span{position:absolute;inset:auto 0 0 0;padding:26px 12px 9px;font-weight:600;font-size:15px;line-height:1.2;background:linear-gradient(transparent,rgba(20,18,22,.92));opacity:0;transition:opacity .2s}
+.wall a:hover span,.wall a:focus-visible span{opacity:1}
+.ink .after p{color:#bdb8c4}
+
+/* process */
+.process{background:var(--sun);margin-top:0}
+.process .head p{color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;position:relative;padding-top:62px}
+.flow::before{content:"";position:absolute;top:14px;left:-100vw;right:calc(20% - 40px);height:14px;border-radius:7px;background:var(--ink)}
+.flow li::before{content:"";position:absolute;top:0;width:42px;height:42px;border-radius:50%;background:var(--sun);border:9px solid var(--ink)}
+.flow h3{margin-bottom:6px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 40px;margin-top:clamp(48px,6vw,84px)}
+.rules p{margin-top:5px;max-width:34ch}
+
+/* pricing */
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.price>div{border-radius:20px;background:var(--soft);padding:clamp(24px,2.6vw,38px);display:flex;flex-direction:column}
+.price .amt{font:800 clamp(52px,5.8vw,86px)/.9 Bricolage,sans-serif;letter-spacing:-.05em;margin:34px 0 26px}
+.price small{display:block;font:500 16px/1.4 Instrument,sans-serif;letter-spacing:0;margin-top:12px;color:var(--mute)}
+.price li{padding:10px 0;border-top:1px solid var(--rule)}
+.price .btn{margin-top:auto}.price ul{margin-bottom:28px}
+.price .feat{background:var(--ink);color:#fff}.price .feat li{border-color:#3b3642}.price .feat small{color:#bdb8c4}
+.note{margin-top:18px;color:var(--mute);font-size:16px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px 84px;align-items:center;overflow:visible}
+.coil{position:relative;aspect-ratio:1}
+.coil svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.coil img{position:absolute;left:19%;top:19%;width:62%;border-radius:50%}
+.txt p{margin-top:20px;max-width:56ch;font-size:18px}
+.abt{overflow-x:clip}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:clamp(56px,6vw,88px)}
+.path time{font:800 24px/1 Bricolage,sans-serif}
+.path b{display:block;margin-top:10px}.path span{color:var(--mute)}
+.dl{margin-top:clamp(40px,4vw,56px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-top:28px;border-top:1px solid var(--rule)}
+.dl dt{color:var(--mute)}.dl dd{font-weight:600}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 72px;align-items:start}
+.faq h2{position:sticky;top:110px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;padding:19px 46px 19px 0;font:700 clamp(18px,1.55vw,21px)/1.25 Bricolage,sans-serif;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after,.faq summary::before{content:"";position:absolute;right:6px;top:50%;width:18px;height:4px;margin-top:-2px;border-radius:2px;background:var(--ink);transition:transform .25s}
+.faq summary::before{transform:rotate(90deg)}.faq [open] summary::before{transform:none}
+.faq details p{padding:0 46px 22px 0;color:var(--mute);max-width:64ch}
+
+/* contact */
+.stripes{height:81px;background:linear-gradient(var(--coral) 13px,transparent 13px 17px,var(--sun) 17px 30px,transparent 30px 34px,var(--leaf) 34px 47px,transparent 47px 51px,var(--sky) 51px 64px,transparent 64px 68px,var(--rose) 68px)}
+.contact{margin-top:0;padding-top:clamp(56px,6vw,88px)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px;align-items:start}
+.contact .big{font-size:21px;margin-top:22px;color:#d6d2dc;max-width:32ch}
+.ways{margin-top:36px;display:grid;gap:10px}
+.ways a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;text-decoration:none;padding:12px;border-radius:14px;background:var(--ink2);transition:background .2s}
+.ways a:hover{background:#37323e}
+.ways i{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:var(--ink)}
+.ways svg{width:26px;height:26px;fill:currentColor}
+.ways b{display:block;font-weight:600;overflow-wrap:anywhere}.ways small{font-size:15px;color:#bdb8c4}
+form{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(22px,2.8vw,40px)}
+form h3{margin-bottom:18px}
+.fr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+label{display:block;font-weight:600;font-size:16px;margin-bottom:16px}
+input,textarea{display:block;width:100%;margin-top:6px;font:400 16.5px/1.4 Instrument,sans-serif;color:var(--ink);background:var(--soft);border:2px solid transparent;border-radius:10px;padding:12px 14px;min-height:50px}
+textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus{outline:0;border-color:var(--ink);background:#fff}
+::placeholder{color:#76717d}
+form .btn{width:100%}.err{color:#b3210a;font-weight:600;min-height:1.5em;margin-top:8px}.fnote{color:var(--mute);font-size:15px}
+footer{background:var(--ink);color:#fff;margin-top:-1px;position:relative;padding:clamp(48px,7vw,110px) 0 40px}
+footer .huge{color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 28px;margin:clamp(36px,5vw,72px) 0 18px;font-weight:600}
+footer p{color:#a5a0ac;font-size:15px;max-width:70ch}
+
+@media(max-width:1079px){
+ .nav nav,.nav .btn{display:none}.menu{display:block}
+ #tang{display:block;height:385px}.hero .btns{position:relative}
+ .below{grid-template-columns:minmax(0,1fr);gap:0}.below>div:first-child{display:contents}.say{order:1}.count{order:2}.card{order:3;margin-top:20px;min-height:206px}.chips{order:4}.src{order:5}
+ .crafts li{grid-template-columns:160px minmax(0,1fr)}.crafts img{width:160px;grid-row:span 2}.crafts span{align-self:start}
+ .wall{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .flow{grid-template-columns:minmax(0,1fr);gap:30px;padding:0 0 0 64px}
+ .flow li{position:relative}.flow::before{left:14px;top:10px;bottom:40px;right:auto;width:14px;height:auto}
+ .flow li::before{left:-64px;top:-4px}
+}
+@media(min-width:600px) and (max-width:1079px){#tang{height:470px}}
+@media(max-width:760px){
+ body{font-size:16.5px}.wrap{width:calc(100% - 36px)}
+ .nav .wrap{height:66px}.logo svg{height:35px}
+ .head,.proof .top,.focus .in,.about,.faq,.cols{grid-template-columns:minmax(0,1fr)}
+ .head{gap:16px}.chips{gap:8px}.chips button{font-size:15px;padding:10px 13px}.card{min-height:232px}
+ .lead{font-size:17.5px}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .work .w8,.work .w4,.work .w6,.work .w12{grid-column:1/-1}
+ .w8 .pic{height:auto;aspect-ratio:16/10}.w4 .pic{height:auto}.w12 .pic{aspect-ratio:16/9}.w12 .pic img{object-position:left top}
+ .cap{grid-template-columns:1fr}.cap .r{text-align:left}
+ .fixes,.rules,.price,.path,.dl{grid-template-columns:minmax(0,1fr)}
+ .path{gap:22px}
+ .focus figure{min-height:0;height:340px;margin-top:0}
+ .crafts li{grid-template-columns:minmax(0,1fr);gap:12px}.crafts img{display:none}.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;font-size:16px}.cats b{display:block}
+ .hire li{grid-template-columns:34px minmax(0,1fr);gap:4px 36px;padding:15px 0}
+ .hire i{grid-row:1/3;align-self:start;margin-top:8px}
+ .hire .pf{grid-column:2}
+ .wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.wall span{display:none}
+ .faq h2{position:static}.fr{grid-template-columns:minmax(0,1fr)}
+ .btns .btn{flex:1 1 auto}
+ .stripes{height:52px;background-size:100% 81px;background:linear-gradient(var(--coral) 8px,transparent 8px 11px,var(--sun) 11px 19px,transparent 19px 22px,var(--leaf) 22px 30px,transparent 30px 33px,var(--sky) 33px 41px,transparent 41px 44px,var(--rose) 44px)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.lv{overflow:visible}.lv .on{stroke-dasharray:1 2;animation:lvrun 15s linear infinite}.lv .cm{stroke-dasharray:.03 2;animation:lvcm 15s linear infinite}
+@keyframes lvrun{0%,2%{stroke-dashoffset:1.001}72%,97%{stroke-dashoffset:0}97.01%,100%{stroke-dashoffset:1.001}}
+@keyframes lvcm{0%,2%{stroke-dashoffset:.03;opacity:1}72%{stroke-dashoffset:-1;opacity:1}72.1%,100%{stroke-dashoffset:-1;opacity:0}}
+.lv .n0{animation:lvn0 15s linear infinite}@keyframes lvn0{0%,2.31%{fill:#2b2731}2.71%{fill:#fff}4.51%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(1){animation:lvl0 15s linear infinite}@keyframes lvl0{0%,2.21%{opacity:.16}2.81%,5.36%{opacity:1}6.86%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n1{animation:lvn1 15s linear infinite}@keyframes lvn1{0%,5.36%{fill:#2b2731}5.76%{fill:#fff}7.56%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(2){animation:lvl1 15s linear infinite}@keyframes lvl1{0%,5.26%{opacity:.16}5.86%,12.01%{opacity:1}13.51%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n2{animation:lvn2 15s linear infinite}@keyframes lvn2{0%,12.01%{fill:#2b2731}12.41%{fill:#fff}14.21%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(3){animation:lvl2 15s linear infinite}@keyframes lvl2{0%,11.91%{opacity:.16}12.51%,19.33%{opacity:1}20.83%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n3{animation:lvn3 15s linear infinite}@keyframes lvn3{0%,19.33%{fill:#2b2731}19.73%{fill:#fff}21.53%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(4){animation:lvl3 15s linear infinite}@keyframes lvl3{0%,19.23%{opacity:.16}19.83%,26.77%{opacity:1}28.27%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n4{animation:lvn4 15s linear infinite}@keyframes lvn4{0%,26.77%{fill:#2b2731}27.17%{fill:#fff}28.97%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(5){animation:lvl4 15s linear infinite}@keyframes lvl4{0%,26.67%{opacity:.16}27.27%,31.30%{opacity:1}32.80%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n5{animation:lvn5 15s linear infinite}@keyframes lvn5{0%,31.3%{fill:#2b2731}31.70%{fill:#fff}33.50%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(6){animation:lvl5 15s linear infinite}@keyframes lvl5{0%,31.20%{opacity:.16}31.80%,43.22%{opacity:1}44.72%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n6{animation:lvn6 15s linear infinite}@keyframes lvn6{0%,43.22%{fill:#2b2731}43.62%{fill:#fff}45.42%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(7){animation:lvl6 15s linear infinite}@keyframes lvl6{0%,43.12%{opacity:.16}43.72%,48.27%{opacity:1}49.77%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n7{animation:lvn7 15s linear infinite}@keyframes lvn7{0%,48.27%{fill:#2b2731}48.67%{fill:#fff}50.47%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(8){animation:lvl7 15s linear infinite}@keyframes lvl7{0%,48.17%{opacity:.16}48.77%,55.72%{opacity:1}57.22%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n8{animation:lvn8 15s linear infinite}@keyframes lvn8{0%,55.72%{fill:#2b2731}56.12%{fill:#fff}57.92%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(9){animation:lvl8 15s linear infinite}@keyframes lvl8{0%,55.62%{opacity:.16}56.22%,57.52%{opacity:1}59.02%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n9{animation:lvn9 15s linear infinite}@keyframes lvn9{0%,57.52%{fill:#2b2731}57.92%{fill:#fff}59.72%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(10){animation:lvl9 15s linear infinite}@keyframes lvl9{0%,57.42%{opacity:.16}58.02%,69.03%{opacity:1}70.53%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n10{animation:lvn10 15s linear infinite}@keyframes lvn10{0%,69.03%{fill:#2b2731}69.43%{fill:#fff}71.23%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(11){animation:lvl10 15s linear infinite}@keyframes lvl10{0%,68.93%{opacity:.16}69.53%,71.61%{opacity:1}73.11%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lv .n11{animation:lvn11 15s linear infinite}@keyframes lvn11{0%,71.61%{fill:#2b2731}72.01%{fill:#fff}73.81%,97%{fill:#38d39f}98%,100%{fill:#2b2731}}
+.lg3 li:nth-child(12){animation:lvl11 15s linear infinite}@keyframes lvl11{0%,71.51%{opacity:.16}72.11%,97.00%{opacity:1}98.00%,97%{opacity:.42}99%,100%{opacity:.16}}
+.lg3{position:relative;perspective:1100px;padding:clamp(150px,19vw,280px) 0 clamp(16px,3vw,44px);color:#fff}
+.lg3 .l3{position:relative;width:91%;margin-inline:auto;transform-style:preserve-3d;transform:rotateX(var(--rx,9deg)) rotateY(var(--ry,-13deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);aspect-ratio:539/114}
+.lg3.off *{animation-play-state:paused!important}
+.lg3 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lg3 ol{position:absolute;left:0;right:0;top:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px) 24px;font:500 clamp(14px,1.35vw,19px)/1.3 Instrument,sans-serif}
+.lg3 li b{display:block;font:700 clamp(16px,1.75vw,25px)/1.12 Bricolage,sans-serif;letter-spacing:-.02em}
+@media(max-width:760px){.lg3 ol{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}.lg3{padding-top:330px}}
+@media(prefers-reduced-motion:reduce){.lg3 .l3{transition:none}}
+@media(prefers-reduced-motion:reduce){.lv .on,.lv .cm,.lv [class^=n],.lg3 li{animation:none!important}.lv .on{stroke-dashoffset:0!important}.lv .cm{opacity:0}.lv [class^=n]{fill:#38d39f!important}.lg3 li{opacity:.75!important}}.ways{display:flex;flex-wrap:wrap}.ways a{flex:1 1 100%}.ways a:nth-child(n+3){flex:1 1 calc(50% - 5px)}
+@media(max-width:1079px) and (min-width:761px),(max-width:440px){.ways a:nth-child(n+3){flex-basis:100%}}
+footer .bigmark svg{height:auto;width:100%}
+</style>
+<link rel="stylesheet" href="./nav.css">
+</head>
+<body>
+<a class="skip" href="#report">Skip to the test report</a>
+<header id="sitehead">
+ <div class="sh-in">
+  <a class="sh-logo" href="./" aria-label="Shawon, home"><svg class="lv" viewBox="0 -8 539 114" aria-hidden="true"><path d="M78 10.5H34.5a19.75 19.75 0 0 0 0 39.5h15a19.75 19.75 0 0 1 0 39.5H28" fill="none" stroke="#a34a38" stroke-width="21"/><path d="M17 74.5h13v30H17a4 4 0 0 1-4-4v-22a4 4 0 0 1 4-4zM0 80h14v6H0zM0 93h14v6H0z" fill="#a34a38"/><path transform="translate(87)" d="M5.5 100V57.7V-6.1H30V13.9Q30 17.1 29.6 22.3Q29.2 27.6 28.6 33.5Q27.9 39.4 27.2 44.8Q26.5 50.2 26.1 53.8H27.4Q28.8 41.2 32.1 33.3Q35.5 25.3 41.2 21.6Q47 17.9 55.2 17.9Q68 17.9 74.2 27Q80.5 36.2 80.5 54.7V100H55.9V55.8Q55.9 47.3 53.6 43.3Q51.4 39.4 46.2 39.4Q41.7 39.4 38 42.8Q34.4 46.2 32.2 53.6Q30 61.1 30 72.9V100ZM110.2 102.1Q104.1 102.1 98.7 100Q93.2 97.9 89.7 93.1Q86.2 88.3 86.2 80.3Q86.2 72.9 89.1 68.3Q92 63.6 96.8 60.8Q101.7 58 107.4 56.6Q113.2 55.2 118.8 54.1Q126.7 52.6 130.6 51.7Q134.6 50.8 136 49.5Q137.4 48.3 137.4 46.2Q137.4 41.8 134.2 39.5Q130.9 37.3 125.6 37.3Q122.3 37.3 119 38.5Q115.6 39.7 113.5 42.8Q111.4 45.9 111.5 51.7L89.7 50.2Q89.4 40.6 92.6 34.3Q95.8 28 101.3 24.5Q106.8 20.9 113.4 19.4Q120 17.9 126.5 17.9Q138.5 17.9 146.2 22.3Q154 26.8 157.7 35.2Q161.4 43.6 161.4 55.6V69.8Q161.4 74.8 161.4 79.9Q161.4 85 161.4 90Q161.4 95 161.4 100H140.2Q140.2 94.5 140.2 88.9Q140.2 83.3 140.2 77.1H139.3Q138.7 83.9 134.8 89.6Q130.9 95.3 124.6 98.7Q118.3 102.1 110.2 102.1ZM120.3 84.2Q122.9 84.2 125.8 83.3Q128.8 82.3 131.5 80Q134.1 77.7 135.8 73.7Q137.4 69.7 137.4 63.8V60.2L141.5 59.7Q140.3 61.7 137.5 62.9Q134.7 64.1 131.2 64.8Q127.7 65.5 124.2 66.1Q120.6 66.8 117.6 68Q114.6 69.1 112.7 71Q110.8 72.9 110.8 76.2Q110.8 80.2 113.6 82.2Q116.4 84.2 120.3 84.2ZM184.6 100 165.6 20H191.7L200.9 79.4H201.7L212 20H239.1L249.1 79.4H249.9L259.9 20H284.3L265.6 100H233.7L225.5 46.1H224.7L216.2 100ZM326.7 102.1Q315.2 102.1 306.3 97.5Q297.3 92.9 292.3 83.6Q287.3 74.2 287.3 60.2Q287.3 45.5 292.5 36.1Q297.8 26.8 306.8 22.3Q315.8 17.9 327.2 17.9Q339 17.9 347.8 22.5Q356.7 27.1 361.6 36.4Q366.6 45.8 366.6 60Q366.6 74.7 361.3 84Q356.1 93.3 347.1 97.7Q338.1 102.1 326.7 102.1ZM327.3 84.1Q332 84.1 335.2 81.4Q338.4 78.8 340 73.6Q341.7 68.5 341.7 61.4Q341.7 53.5 339.9 48.1Q338.1 42.7 334.7 39.8Q331.3 37 326.4 37Q321.9 37 318.7 39.6Q315.5 42.3 313.8 47.4Q312.2 52.6 312.2 59.8Q312.2 71.4 316.2 77.7Q320.2 84.1 327.3 84.1ZM373.8 100V54.7V20H394.6V52.6H395.8Q396.7 40.8 399.8 33.1Q402.8 25.5 408.4 21.7Q414 17.9 422.6 17.9Q435.7 17.9 442.3 26.5Q448.8 35.2 448.8 52.3V100H424.3V55.5Q424.3 47.3 421.8 43.2Q419.3 39.1 413.8 39.1Q409.3 39.1 405.8 42.3Q402.3 45.5 400.4 52.6Q398.4 59.7 398.4 71.7V100Z" fill="#77717f"/><mask id="am" maskUnits="userSpaceOnUse" x="-10" y="-20" width="570" height="140"><rect x="-1" y="70" width="32" height="40" fill="#fff"/><path class="on" pathLength="1" d="M28 89.5H49.5A19.75 19.75 0 0 0 49.5 50H34.5A19.75 19.75 0 0 1 34.5 10.5H78C92 10.5 92 -12 105 -4V98V62C109 42 120 28.5 136 28.5C149 28.5 155 38 155 54V98C156 114 188 112 206 93C220 91 231 82 236 68C237 62 234 59 226 59.5C212 61 201 62 193 68C186 73 184.5 80 187 86C190 92 197 94 206 93C220 91 231 82 236 68V54C236 36 228 27.5 212 27.5C198 27.5 188 34 187 46C188 34 198 27.5 212 27.5C228 27.5 237.5 36 237.5 54V98V54C237.5 30 252 6 265 20L287 93L312 28L337 93L359 20C364 6 384 16 396 34C389 40 386.5 49 386.5 60C386.5 80 396 93 413.5 93C431 93 441 80 441 60C441 42 432 29 413.5 29C407 29 401 30.5 396 34C401 30.5 407 29 413.5 29C424 29 432 33 436 39C448 34 456 4 473 20V98V62C477 42 484 28.5 499 28.5C515 28.5 523.5 38 523.5 54V94" fill="none" stroke="#fff" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#am)"><path d="M78 10.5H34.5a19.75 19.75 0 0 0 0 39.5h15a19.75 19.75 0 0 1 0 39.5H28" fill="none" stroke="#ff5b3e" stroke-width="21"/><path d="M17 74.5h13v30H17a4 4 0 0 1-4-4v-22a4 4 0 0 1 4-4zM0 80h14v6H0zM0 93h14v6H0z" fill="#ff5b3e"/><path transform="translate(87)" d="M5.5 100V57.7V-6.1H30V13.9Q30 17.1 29.6 22.3Q29.2 27.6 28.6 33.5Q27.9 39.4 27.2 44.8Q26.5 50.2 26.1 53.8H27.4Q28.8 41.2 32.1 33.3Q35.5 25.3 41.2 21.6Q47 17.9 55.2 17.9Q68 17.9 74.2 27Q80.5 36.2 80.5 54.7V100H55.9V55.8Q55.9 47.3 53.6 43.3Q51.4 39.4 46.2 39.4Q41.7 39.4 38 42.8Q34.4 46.2 32.2 53.6Q30 61.1 30 72.9V100ZM110.2 102.1Q104.1 102.1 98.7 100Q93.2 97.9 89.7 93.1Q86.2 88.3 86.2 80.3Q86.2 72.9 89.1 68.3Q92 63.6 96.8 60.8Q101.7 58 107.4 56.6Q113.2 55.2 118.8 54.1Q126.7 52.6 130.6 51.7Q134.6 50.8 136 49.5Q137.4 48.3 137.4 46.2Q137.4 41.8 134.2 39.5Q130.9 37.3 125.6 37.3Q122.3 37.3 119 38.5Q115.6 39.7 113.5 42.8Q111.4 45.9 111.5 51.7L89.7 50.2Q89.4 40.6 92.6 34.3Q95.8 28 101.3 24.5Q106.8 20.9 113.4 19.4Q120 17.9 126.5 17.9Q138.5 17.9 146.2 22.3Q154 26.8 157.7 35.2Q161.4 43.6 161.4 55.6V69.8Q161.4 74.8 161.4 79.9Q161.4 85 161.4 90Q161.4 95 161.4 100H140.2Q140.2 94.5 140.2 88.9Q140.2 83.3 140.2 77.1H139.3Q138.7 83.9 134.8 89.6Q130.9 95.3 124.6 98.7Q118.3 102.1 110.2 102.1ZM120.3 84.2Q122.9 84.2 125.8 83.3Q128.8 82.3 131.5 80Q134.1 77.7 135.8 73.7Q137.4 69.7 137.4 63.8V60.2L141.5 59.7Q140.3 61.7 137.5 62.9Q134.7 64.1 131.2 64.8Q127.7 65.5 124.2 66.1Q120.6 66.8 117.6 68Q114.6 69.1 112.7 71Q110.8 72.9 110.8 76.2Q110.8 80.2 113.6 82.2Q116.4 84.2 120.3 84.2ZM184.6 100 165.6 20H191.7L200.9 79.4H201.7L212 20H239.1L249.1 79.4H249.9L259.9 20H284.3L265.6 100H233.7L225.5 46.1H224.7L216.2 100ZM326.7 102.1Q315.2 102.1 306.3 97.5Q297.3 92.9 292.3 83.6Q287.3 74.2 287.3 60.2Q287.3 45.5 292.5 36.1Q297.8 26.8 306.8 22.3Q315.8 17.9 327.2 17.9Q339 17.9 347.8 22.5Q356.7 27.1 361.6 36.4Q366.6 45.8 366.6 60Q366.6 74.7 361.3 84Q356.1 93.3 347.1 97.7Q338.1 102.1 326.7 102.1ZM327.3 84.1Q332 84.1 335.2 81.4Q338.4 78.8 340 73.6Q341.7 68.5 341.7 61.4Q341.7 53.5 339.9 48.1Q338.1 42.7 334.7 39.8Q331.3 37 326.4 37Q321.9 37 318.7 39.6Q315.5 42.3 313.8 47.4Q312.2 52.6 312.2 59.8Q312.2 71.4 316.2 77.7Q320.2 84.1 327.3 84.1ZM373.8 100V54.7V20H394.6V52.6H395.8Q396.7 40.8 399.8 33.1Q402.8 25.5 408.4 21.7Q414 17.9 422.6 17.9Q435.7 17.9 442.3 26.5Q448.8 35.2 448.8 52.3V100H424.3V55.5Q424.3 47.3 421.8 43.2Q419.3 39.1 413.8 39.1Q409.3 39.1 405.8 42.3Q402.3 45.5 400.4 52.6Q398.4 59.7 398.4 71.7V100Z" fill="#fff"/></g><path class="cm" pathLength="1" d="M28 89.5H49.5A19.75 19.75 0 0 0 49.5 50H34.5A19.75 19.75 0 0 1 34.5 10.5H78C92 10.5 92 -12 105 -4V98V62C109 42 120 28.5 136 28.5C149 28.5 155 38 155 54V98C156 114 188 112 206 93C220 91 231 82 236 68C237 62 234 59 226 59.5C212 61 201 62 193 68C186 73 184.5 80 187 86C190 92 197 94 206 93C220 91 231 82 236 68V54C236 36 228 27.5 212 27.5C198 27.5 188 34 187 46C188 34 198 27.5 212 27.5C228 27.5 237.5 36 237.5 54V98V54C237.5 30 252 6 265 20L287 93L312 28L337 93L359 20C364 6 384 16 396 34C389 40 386.5 49 386.5 60C386.5 80 396 93 413.5 93C431 93 441 80 441 60C441 42 432 29 413.5 29C407 29 401 30.5 396 34C401 30.5 407 29 413.5 29C424 29 432 33 436 39C448 34 456 4 473 20V98V62C477 42 484 28.5 499 28.5C515 28.5 523.5 38 523.5 54V94" fill="none" stroke="#141216" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="cm" pathLength="1" d="M28 89.5H49.5A19.75 19.75 0 0 0 49.5 50H34.5A19.75 19.75 0 0 1 34.5 10.5H78C92 10.5 92 -12 105 -4V98V62C109 42 120 28.5 136 28.5C149 28.5 155 38 155 54V98C156 114 188 112 206 93C220 91 231 82 236 68C237 62 234 59 226 59.5C212 61 201 62 193 68C186 73 184.5 80 187 86C190 92 197 94 206 93C220 91 231 82 236 68V54C236 36 228 27.5 212 27.5C198 27.5 188 34 187 46C188 34 198 27.5 212 27.5C228 27.5 237.5 36 237.5 54V98V54C237.5 30 252 6 265 20L287 93L312 28L337 93L359 20C364 6 384 16 396 34C389 40 386.5 49 386.5 60C386.5 80 396 93 413.5 93C431 93 441 80 441 60C441 42 432 29 413.5 29C407 29 401 30.5 396 34C401 30.5 407 29 413.5 29C424 29 432 33 436 39C448 34 456 4 473 20V98V62C477 42 484 28.5 499 28.5C515 28.5 523.5 38 523.5 54V94" fill="none" stroke="#38d39f" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <nav class="sh-nav" aria-label="Main"><a href="./#work">Work</a><a href="./#services" aria-current="true">Services</a><a href="./projects.html">Projects</a><a href="./case-studies.html">Case studies</a><a href="./#pricing">Pricing</a><a href="./#about">About</a><a href="./blog/">Blog</a></nav>
+  <a class="sh-cta" href="./#contact">Send a brief</a>
+  <details class="sh-menu"><summary>Menu</summary><div><a href="./#work">Work</a><a href="./#services" aria-current="true">Services</a><a href="./projects.html">Projects</a><a href="./case-studies.html">Case studies</a><a href="./#pricing">Pricing</a><a href="./#about">About</a><a href="./blog/">Blog</a><a class="sh-go" href="./#contact">Send a brief</a></div></details>
+ </div>
+</header>
+<main>
+<section class="hero" id="hero" aria-labelledby="h">
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <svg id="wire" aria-hidden="true"></svg>
+ <div class="wrap">
+  <h1 id="h"><span class="who" style="display:flex;font:500 17px/1.3 Instrument,sans-serif;letter-spacing:0;margin-bottom:22px"><img src="img/v2/shawon.webp" width="44" height="44" alt="">Shawon, on AI automation</span><span>I build AI automation for agencies.</span><span>Try to break it.</span></h1>
+  <p class="lead">Below is an n8n workflow I built to answer new leads. Give it a problem and follow the wire to see where it ends up.</p>
+  <div class="btns"><a class="btn main" href="./#contact">Send a brief</a><a class="btn out" href="#report">See the test report</a></div>
+  <div id="tang"></div>
+  <div id="space"></div>
+  <div class="below">
+   <div>
+    <p class="say" id="say" aria-live="polite">Pick a problem and follow the wire.</p>
+    <p class="count" id="count"></p>
+    <div class="chips" id="chips" role="group" aria-label="Problems to try"></div>
+    <p class="src">This replays my test run of 26 December 2026 in n8n 2.35.7: made-up leads, a stand-in AI service and a local mail server. 12 of 12 cases passed. <a href="#report">See the test report</a></p>
+   </div>
+   <div class="card" id="card" hidden></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="sh">
+ <div class="wrap">
+  <div class="head"><h2 id="sh">Built, then tested to fail</h2><p>One of the twelve kinds of work I do for agencies. Every automation is delivered end to end, under your brand.</p></div>
+  <div class="focus" id="report">
+   <div class="in">
+    <div>
+     <h3>AI automation and integrations</h3>
+     <p>n8n workflows that connect your client's tools, write with AI and run on their own, plus custom AI assistants and chatbots built on a business's own instructions. I use n8n, the Gemini API and other LLMs, and MCP.</p>
+     <p>An automation comes with a test report. In the first test of the workflow above, ten copies of one lead caused 8 approval requests. I fixed that, then ran all 12 cases twice.</p>
+     <p>In use today at Saffat IT: a 4-workflow n8n system that finds leads, writes the first line with AI, sends the mail and tracks every lead. In development: AI agents that carry out tasks on a computer from plain-language commands, and personal AI assistants that run on any AI provider's API with long custom instructions.</p>
+     <div class="btns"><a class="btn main" href="img/v2/test-report.webp">Open the test report</a></div>
+    </div>
+    <figure><img src="img/v2/test-report.webp" width="1100" height="1555" alt="Test report: 12 of 12 cases passed, with a table of what was tried and what happened" loading="lazy"></figure>
+   </div>
+   <div class="run"><div class="scroll"><img src="img/v2/n8n-run.webp" width="2200" height="384" alt="The same workflow in n8n after a run, from New lead to Mark as answered" loading="lazy"></div><span>The workflow from the top of this page, in n8n, after an approved run.</span></div>
+  </div>
+ </div>
+</section>
+<section class="sec" id="faq" aria-labelledby="fh" style="padding-bottom:clamp(84px,10vw,150px)">
+ <div class="wrap faq"><h2 id="fh">Questions about automation</h2><div><details><summary>What does an AI automation engineer do for an agency?</summary><p>I connect the tools an agency and its clients already use and put AI into the steps between them. The cold email system I built at Saffat IT runs on 4 n8n workflows: it finds leads, writes the first line with AI, sends the mail and tracks every lead.</p></details><details><summary>Who can build an n8n AI automation for my agency or business?</summary><p>Shawon builds n8n workflows with AI for agencies and the businesses they serve: lead capture, AI-written outreach, CRM updates and the tools in between. His cold email system at Saffat IT runs on 4 workflows for two brands.</p></details><details><summary>Who can build a custom AI assistant or chatbot for my business?</summary><p>Shawon builds AI assistants and chatbots that follow a business&#x27;s own instructions and can run on the AI provider you choose through its API. His personal AI assistants, built this way, are in development, and his AI automation is already in use at Saffat IT.</p></details><div class="btns" style="margin-top:36px"><a class="btn dark" href="./#contact">Send a brief</a><a class="btn out" href="./#services">All twelve kinds of work</a></div></div></div>
+</section>
+</main>
+<footer>
+ <div class="wrap bigmark" aria-hidden="true"><span class="lg"><svg class="lv" viewBox="0 -8 539 114" aria-hidden="true"><path d="M78 10.5H34.5a19.75 19.75 0 0 0 0 39.5h15a19.75 19.75 0 0 1 0 39.5H28" fill="none" stroke="#a34a38" stroke-width="21"/><path d="M17 74.5h13v30H17a4 4 0 0 1-4-4v-22a4 4 0 0 1 4-4zM0 80h14v6H0zM0 93h14v6H0z" fill="#a34a38"/><path transform="translate(87)" d="M5.5 100V57.7V-6.1H30V13.9Q30 17.1 29.6 22.3Q29.2 27.6 28.6 33.5Q27.9 39.4 27.2 44.8Q26.5 50.2 26.1 53.8H27.4Q28.8 41.2 32.1 33.3Q35.5 25.3 41.2 21.6Q47 17.9 55.2 17.9Q68 17.9 74.2 27Q80.5 36.2 80.5 54.7V100H55.9V55.8Q55.9 47.3 53.6 43.3Q51.4 39.4 46.2 39.4Q41.7 39.4 38 42.8Q34.4 46.2 32.2 53.6Q30 61.1 30 72.9V100ZM110.2 102.1Q104.1 102.1 98.7 100Q93.2 97.9 89.7 93.1Q86.2 88.3 86.2 80.3Q86.2 72.9 89.1 68.3Q92 63.6 96.8 60.8Q101.7 58 107.4 56.6Q113.2 55.2 118.8 54.1Q126.7 52.6 130.6 51.7Q134.6 50.8 136 49.5Q137.4 48.3 137.4 46.2Q137.4 41.8 134.2 39.5Q130.9 37.3 125.6 37.3Q122.3 37.3 119 38.5Q115.6 39.7 113.5 42.8Q111.4 45.9 111.5 51.7L89.7 50.2Q89.4 40.6 92.6 34.3Q95.8 28 101.3 24.5Q106.8 20.9 113.4 19.4Q120 17.9 126.5 17.9Q138.5 17.9 146.2 22.3Q154 26.8 157.7 35.2Q161.4 43.6 161.4 55.6V69.8Q161.4 74.8 161.4 79.9Q161.4 85 161.4 90Q161.4 95 161.4 100H140.2Q140.2 94.5 140.2 88.9Q140.2 83.3 140.2 77.1H139.3Q138.7 83.9 134.8 89.6Q130.9 95.3 124.6 98.7Q118.3 102.1 110.2 102.1ZM120.3 84.2Q122.9 84.2 125.8 83.3Q128.8 82.3 131.5 80Q134.1 77.7 135.8 73.7Q137.4 69.7 137.4 63.8V60.2L141.5 59.7Q140.3 61.7 137.5 62.9Q134.7 64.1 131.2 64.8Q127.7 65.5 124.2 66.1Q120.6 66.8 117.6 68Q114.6 69.1 112.7 71Q110.8 72.9 110.8 76.2Q110.8 80.2 113.6 82.2Q116.4 84.2 120.3 84.2ZM184.6 100 165.6 20H191.7L200.9 79.4H201.7L212 20H239.1L249.1 79.4H249.9L259.9 20H284.3L265.6 100H233.7L225.5 46.1H224.7L216.2 100ZM326.7 102.1Q315.2 102.1 306.3 97.5Q297.3 92.9 292.3 83.6Q287.3 74.2 287.3 60.2Q287.3 45.5 292.5 36.1Q297.8 26.8 306.8 22.3Q315.8 17.9 327.2 17.9Q339 17.9 347.8 22.5Q356.7 27.1 361.6 36.4Q366.6 45.8 366.6 60Q366.6 74.7 361.3 84Q356.1 93.3 347.1 97.7Q338.1 102.1 326.7 102.1ZM327.3 84.1Q332 84.1 335.2 81.4Q338.4 78.8 340 73.6Q341.7 68.5 341.7 61.4Q341.7 53.5 339.9 48.1Q338.1 42.7 334.7 39.8Q331.3 37 326.4 37Q321.9 37 318.7 39.6Q315.5 42.3 313.8 47.4Q312.2 52.6 312.2 59.8Q312.2 71.4 316.2 77.7Q320.2 84.1 327.3 84.1ZM373.8 100V54.7V20H394.6V52.6H395.8Q396.7 40.8 399.8 33.1Q402.8 25.5 408.4 21.7Q414 17.9 422.6 17.9Q435.7 17.9 442.3 26.5Q448.8 35.2 448.8 52.3V100H424.3V55.5Q424.3 47.3 421.8 43.2Q419.3 39.1 413.8 39.1Q409.3 39.1 405.8 42.3Q402.3 45.5 400.4 52.6Q398.4 59.7 398.4 71.7V100Z" fill="#77717f"/><mask id="am2" maskUnits="userSpaceOnUse" x="-10" y="-20" width="570" height="140"><rect x="-1" y="70" width="32" height="40" fill="#fff"/><path class="on" pathLength="1" d="M28 89.5H49.5A19.75 19.75 0 0 0 49.5 50H34.5A19.75 19.75 0 0 1 34.5 10.5H78C92 10.5 92 -12 105 -4V98V62C109 42 120 28.5 136 28.5C149 28.5 155 38 155 54V98C156 114 188 112 206 93C220 91 231 82 236 68C237 62 234 59 226 59.5C212 61 201 62 193 68C186 73 184.5 80 187 86C190 92 197 94 206 93C220 91 231 82 236 68V54C236 36 228 27.5 212 27.5C198 27.5 188 34 187 46C188 34 198 27.5 212 27.5C228 27.5 237.5 36 237.5 54V98V54C237.5 30 252 6 265 20L287 93L312 28L337 93L359 20C364 6 384 16 396 34C389 40 386.5 49 386.5 60C386.5 80 396 93 413.5 93C431 93 441 80 441 60C441 42 432 29 413.5 29C407 29 401 30.5 396 34C401 30.5 407 29 413.5 29C424 29 432 33 436 39C448 34 456 4 473 20V98V62C477 42 484 28.5 499 28.5C515 28.5 523.5 38 523.5 54V94" fill="none" stroke="#fff" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/></mask><g mask="url(#am2)"><path d="M78 10.5H34.5a19.75 19.75 0 0 0 0 39.5h15a19.75 19.75 0 0 1 0 39.5H28" fill="none" stroke="#ff5b3e" stroke-width="21"/><path d="M17 74.5h13v30H17a4 4 0 0 1-4-4v-22a4 4 0 0 1 4-4zM0 80h14v6H0zM0 93h14v6H0z" fill="#ff5b3e"/><path transform="translate(87)" d="M5.5 100V57.7V-6.1H30V13.9Q30 17.1 29.6 22.3Q29.2 27.6 28.6 33.5Q27.9 39.4 27.2 44.8Q26.5 50.2 26.1 53.8H27.4Q28.8 41.2 32.1 33.3Q35.5 25.3 41.2 21.6Q47 17.9 55.2 17.9Q68 17.9 74.2 27Q80.5 36.2 80.5 54.7V100H55.9V55.8Q55.9 47.3 53.6 43.3Q51.4 39.4 46.2 39.4Q41.7 39.4 38 42.8Q34.4 46.2 32.2 53.6Q30 61.1 30 72.9V100ZM110.2 102.1Q104.1 102.1 98.7 100Q93.2 97.9 89.7 93.1Q86.2 88.3 86.2 80.3Q86.2 72.9 89.1 68.3Q92 63.6 96.8 60.8Q101.7 58 107.4 56.6Q113.2 55.2 118.8 54.1Q126.7 52.6 130.6 51.7Q134.6 50.8 136 49.5Q137.4 48.3 137.4 46.2Q137.4 41.8 134.2 39.5Q130.9 37.3 125.6 37.3Q122.3 37.3 119 38.5Q115.6 39.7 113.5 42.8Q111.4 45.9 111.5 51.7L89.7 50.2Q89.4 40.6 92.6 34.3Q95.8 28 101.3 24.5Q106.8 20.9 113.4 19.4Q120 17.9 126.5 17.9Q138.5 17.9 146.2 22.3Q154 26.8 157.7 35.2Q161.4 43.6 161.4 55.6V69.8Q161.4 74.8 161.4 79.9Q161.4 85 161.4 90Q161.4 95 161.4 100H140.2Q140.2 94.5 140.2 88.9Q140.2 83.3 140.2 77.1H139.3Q138.7 83.9 134.8 89.6Q130.9 95.3 124.6 98.7Q118.3 102.1 110.2 102.1ZM120.3 84.2Q122.9 84.2 125.8 83.3Q128.8 82.3 131.5 80Q134.1 77.7 135.8 73.7Q137.4 69.7 137.4 63.8V60.2L141.5 59.7Q140.3 61.7 137.5 62.9Q134.7 64.1 131.2 64.8Q127.7 65.5 124.2 66.1Q120.6 66.8 117.6 68Q114.6 69.1 112.7 71Q110.8 72.9 110.8 76.2Q110.8 80.2 113.6 82.2Q116.4 84.2 120.3 84.2ZM184.6 100 165.6 20H191.7L200.9 79.4H201.7L212 20H239.1L249.1 79.4H249.9L259.9 20H284.3L265.6 100H233.7L225.5 46.1H224.7L216.2 100ZM326.7 102.1Q315.2 102.1 306.3 97.5Q297.3 92.9 292.3 83.6Q287.3 74.2 287.3 60.2Q287.3 45.5 292.5 36.1Q297.8 26.8 306.8 22.3Q315.8 17.9 327.2 17.9Q339 17.9 347.8 22.5Q356.7 27.1 361.6 36.4Q366.6 45.8 366.6 60Q366.6 74.7 361.3 84Q356.1 93.3 347.1 97.7Q338.1 102.1 326.7 102.1ZM327.3 84.1Q332 84.1 335.2 81.4Q338.4 78.8 340 73.6Q341.7 68.5 341.7 61.4Q341.7 53.5 339.9 48.1Q338.1 42.7 334.7 39.8Q331.3 37 326.4 37Q321.9 37 318.7 39.6Q315.5 42.3 313.8 47.4Q312.2 52.6 312.2 59.8Q312.2 71.4 316.2 77.7Q320.2 84.1 327.3 84.1ZM373.8 100V54.7V20H394.6V52.6H395.8Q396.7 40.8 399.8 33.1Q402.8 25.5 408.4 21.7Q414 17.9 422.6 17.9Q435.7 17.9 442.3 26.5Q448.8 35.2 448.8 52.3V100H424.3V55.5Q424.3 47.3 421.8 43.2Q419.3 39.1 413.8 39.1Q409.3 39.1 405.8 42.3Q402.3 45.5 400.4 52.6Q398.4 59.7 398.4 71.7V100Z" fill="#fff"/></g><path class="cm" pathLength="1" d="M28 89.5H49.5A19.75 19.75 0 0 0 49.5 50H34.5A19.75 19.75 0 0 1 34.5 10.5H78C92 10.5 92 -12 105 -4V98V62C109 42 120 28.5 136 28.5C149 28.5 155 38 155 54V98C156 114 188 112 206 93C220 91 231 82 236 68C237 62 234 59 226 59.5C212 61 201 62 193 68C186 73 184.5 80 187 86C190 92 197 94 206 93C220 91 231 82 236 68V54C236 36 228 27.5 212 27.5C198 27.5 188 34 187 46C188 34 198 27.5 212 27.5C228 27.5 237.5 36 237.5 54V98V54C237.5 30 252 6 265 20L287 93L312 28L337 93L359 20C364 6 384 16 396 34C389 40 386.5 49 386.5 60C386.5 80 396 93 413.5 93C431 93 441 80 441 60C441 42 432 29 413.5 29C407 29 401 30.5 396 34C401 30.5 407 29 413.5 29C424 29 432 33 436 39C448 34 456 4 473 20V98V62C477 42 484 28.5 499 28.5C515 28.5 523.5 38 523.5 54V94" fill="none" stroke="#141216" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="cm" pathLength="1" d="M28 89.5H49.5A19.75 19.75 0 0 0 49.5 50H34.5A19.75 19.75 0 0 1 34.5 10.5H78C92 10.5 92 -12 105 -4V98V62C109 42 120 28.5 136 28.5C149 28.5 155 38 155 54V98C156 114 188 112 206 93C220 91 231 82 236 68C237 62 234 59 226 59.5C212 61 201 62 193 68C186 73 184.5 80 187 86C190 92 197 94 206 93C220 91 231 82 236 68V54C236 36 228 27.5 212 27.5C198 27.5 188 34 187 46C188 34 198 27.5 212 27.5C228 27.5 237.5 36 237.5 54V98V54C237.5 30 252 6 265 20L287 93L312 28L337 93L359 20C364 6 384 16 396 34C389 40 386.5 49 386.5 60C386.5 80 396 93 413.5 93C431 93 441 80 441 60C441 42 432 29 413.5 29C407 29 401 30.5 396 34C401 30.5 407 29 413.5 29C424 29 432 33 436 39C448 34 456 4 473 20V98V62C477 42 484 28.5 499 28.5C515 28.5 523.5 38 523.5 54V94" fill="none" stroke="#38d39f" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+ <div class="wrap">
+  <nav aria-label="More"><a href="blog/">Blog</a><a href="projects.html">All 55 projects</a><a href="case-studies.html">Case studies and videos</a><a href="vexovix.html">VEXOVIX catalog</a><a href="ai-automation.html">AI automation</a><a href="https://github.com/shawonkhan529-ux">GitHub</a><a href="https://x.com/nisho400">X</a><a href="https://dev.to/sawon_akhonnisho_39cb825">dev.to</a><a href="https://contra.com/sawon_akhon_nisho_hz5dbwn5">Contra</a></nav>
+  <p>I built these products as Saffat IT's developer. ColorVix, ClipsEdit, Truzelo, Fixraw and VEXOVIX belong to Saffat IT and its brands.</p>
+ </div>
+</footer>
+<script>
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- the cables in real 3D: plain WebGL, no library. Falls back to the flat drawing. ---- */
+const KNOT=[[1150,-234,0,1117,-228,0,1085,-222,0,1052,-215,0,1019,-209,0,985,-203,-1,952,-197,-2,919,-191,-3,885,-185,-4,852,-179,-5,818,-173,-6,784,-167,-8,750,-161,-9,716,-155,-11,684,-148,-12,662,-144,-14,647,-140,-16,638,-137,-18,631,-135,-20,623,-131,-22,613,-129,-25,598,-125,-26,576,-120,-27,549,-116,-28,514,-109,-29,471,-100,-28,422,-92,-27,368,-82,-26,316,-75,-24,274,-71,-24,233,-68,-24,193,-64,-24,154,-60,-22,115,-52,-18,78,-44,-10,40,-42,0,5,-39,15,-28,-32,32,-58,-23,48,-91,-12,63,-126,-13,68,-154,5,69,-172,31,70,-172,56,60,-156,80,46,-133,99,36,-104,115,27,-75,127,16,-42,133,6,-8,126,-4,24,117,-14,55,106,-21,86,90,-21,117,75,-15,147,60,-14,177,46,-22,188,19,-22,186,-9,-16,178,-38,-10,149,-50,0,125,-70,8,99,-88,12,66,-99,12,32,-106,10,-3,-110,8,-37,-111,3,-71,-107,-3,-100,-95,-12,-123,-76,-24,-134,-52,-38,-136,-27,-51,-133,0,-44,-131,28,-34,-133,56,-26,-123,82,-20,-94,96,-10,-63,109,2,-32,111,18,-8,111,42,26,105,50,58,95,54,92,83,54,123,68,54,147,47,51,162,20,46,175,-7,40,177,-35,30,168,-60,15,149,-78,-6,122,-83,-26,91,-88,-44,58,-91,-60,26,-91,-75,-8,-88,-87,-42,-82,-98,-70,-63,-104,-96,-42,-108,-117,-16,-112,-131,11,-112,-136,39,-96,-136,66,-80,-133,96,-68,-123,125,-56,-109,153,-42,-91,178,-28,-73,198,-15,-59,212,-6,-46,221,0,-38,242,0,-38,264,0],[1150,-52,0,1117,-51,0,1084,-49,0,1050,-48,0,1016,-46,0,983,-45,0,949,-44,-1,915,-42,-1,881,-41,-2,847,-40,-2,813,-38,-3,779,-37,-4,744,-36,-5,710,-34,-5,678,-33,-6,658,-32,-7,645,-31,-8,636,-31,-11,629,-31,-13,621,-29,-14,609,-29,-15,593,-29,-17,570,-27,-19,540,-27,-21,503,-26,-22,459,-24,-24,407,-23,-24,350,-20,-24,309,-20,-28,267,-20,-33,227,-19,-38,186,-19,-40,146,-16,-42,105,-19,-42,65,-21,-42,26,-23,-40,-13,-23,-39,-50,-23,-36,-87,-23,-33,-125,-19,-28,-156,-11,-36,-177,5,-56,-181,29,-74,-173,52,-88,-152,72,-100,-120,82,-96,-89,84,-82,-57,84,-70,-23,86,-62,10,90,-52,29,80,-28,49,68,-4,66,55,18,66,42,45,62,31,74,47,9,87,16,-3,82,-16,1,76,-50,8,76,-83,17,70,-112,31,62,-144,35,54,-173,34,38,-177,25,8,-168,20,-22,-154,17,-51,-125,12,-66,-99,-4,-74,-71,-4,-93,-40,-1,-105,-8,5,-117,24,12,-122,57,17,-112,86,24,-99,109,34,-78,118,44,-51,109,54,-24,105,43,4,87,28,27,68,16,48,39,17,63,16,21,86,-8,8,102,-34,-9,99,-60,-23,87,-86,-35,70,-100,-27,45,-104,-24,16,-96,-42,-9,-83,-55,-33,-63,-62,-58,-39,-63,-82,-18,-62,-106,5,-44,-118,21,-20,-118,19,3,-98,13,27,-78,6,50,-57,-3,74,-38,-10,103,-30,-15,134,-28,-19,165,-22,-23,190,-16,-25,206,-10,-24,215,-5,-20,226,-1,-19,253,0,-19,264,0],[1150,-390,0,1118,-380,0,1087,-370,0,1054,-360,0,1022,-350,0,989,-340,0,956,-330,0,923,-319,0,890,-309,0,856,-299,1,823,-289,1,789,-279,1,756,-269,1,721,-258,1,688,-248,1,664,-239,0,649,-233,0,639,-227,0,632,-222,0,624,-217,-1,614,-211,-1,599,-203,-3,578,-195,-3,550,-185,-4,515,-173,-4,472,-160,-6,421,-144,-7,364,-126,-8,306,-109,-9,272,-107,-20,238,-107,-33,204,-106,-45,170,-103,-57,136,-98,-68,104,-90,-75,70,-80,-82,39,-68,-87,8,-55,-90,-21,-40,-98,-52,-40,-111,-79,-34,-128,-109,-23,-138,-91,-5,-135,-63,4,-123,-34,12,-134,-3,7,-147,31,5,-148,63,5,-141,87,4,-120,118,8,-110,147,9,-96,156,11,-66,139,8,-39,128,11,-9,133,24,18,123,36,45,115,51,70,89,66,84,58,75,93,24,80,98,-10,83,96,-44,83,90,-76,79,81,-100,74,58,-110,63,32,-117,62,2,-105,64,-28,-107,72,-58,-105,58,-87,-97,42,-111,-83,25,-134,-63,7,-148,-39,-11,-140,-15,-20,-120,8,-28,-98,40,-34,-93,75,-35,-82,104,-35,-66,131,-40,-48,149,-34,-24,160,-24,3,151,-21,32,139,-21,62,118,-19,87,91,-17,105,60,-15,120,28,-15,128,-6,-15,132,-42,-16,130,-76,-17,126,-109,-19,120,-141,-21,106,-156,-28,80,-162,-29,48,-149,-20,21,-123,-4,27,-94,13,36,-68,34,45,-55,62,40,-50,92,36,-47,125,36,-37,155,28,-27,183,22,-16,202,14,-6,213,5,0,221,-2,0,242,0,0,264,0],[1150,104,0,1117,101,0,1084,98,0,1050,96,0,1017,93,0,983,90,1,949,87,1,915,85,2,881,82,2,847,79,3,813,76,4,779,74,4,745,71,5,710,68,6,678,66,7,658,64,7,645,62,8,636,61,9,629,60,10,621,59,11,609,57,11,593,56,12,570,54,12,540,51,11,503,48,12,458,45,10,406,41,9,348,36,8,308,36,6,269,36,4,228,35,3,188,34,2,151,34,-8,113,31,-20,76,29,-28,39,27,-39,3,24,-48,-31,23,-60,-65,20,-72,-99,17,-84,-126,1,-88,-151,-19,-92,-156,-46,-92,-134,-67,-87,-105,-80,-81,-75,-88,-72,-42,-94,-62,-10,-95,-51,23,-95,-39,53,-91,-26,83,-83,-12,96,-62,4,105,-36,15,113,-13,30,105,12,44,92,36,56,75,58,62,42,68,63,8,75,63,-26,79,63,-62,80,60,-81,75,36,-89,62,8,-99,35,6,-105,7,6,-122,-16,-3,-125,-44,4,-115,-70,14,-96,-90,24,-68,-105,33,-36,-113,40,-2,-115,44,31,-111,45,63,-102,42,92,-86,39,115,-66,32,131,-42,24,133,-19,8,152,0,-3,160,19,-26,154,44,-39,151,72,-36,136,91,-18,107,100,-4,73,100,3,39,96,2,5,94,-4,-29,90,2,-62,87,14,-96,90,16,-128,79,21,-144,54,24,-152,25,26,-147,-1,40,-131,-27,40,-107,-44,30,-78,-28,27,-63,0,26,-47,28,24,-31,56,22,-11,86,21,2,115,18,10,147,15,14,179,12,19,200,7,22,212,2,23,221,-1,19,242,0,19,264,0],[1150,312,0,1118,304,0,1086,296,0,1053,288,0,1020,279,0,987,271,1,954,263,2,921,255,3,888,247,3,855,239,4,822,231,6,788,223,7,754,215,8,720,207,9,686,198,11,656,191,12,633,184,13,615,179,15,605,174,16,599,171,17,595,168,18,589,164,19,576,159,20,552,153,19,518,145,17,476,135,16,428,124,13,373,111,10,316,98,8,279,99,-3,241,100,-14,206,102,-24,170,102,-36,134,99,-45,97,92,-52,63,84,-60,28,75,-66,-6,66,-70,-40,60,-64,-76,55,-58,-110,50,-54,-143,60,-50,-170,71,-36,-194,86,-21,-173,102,-27,-141,103,-38,-110,102,-48,-89,107,-72,-60,103,-86,-31,90,-92,-2,74,-96,23,58,-88,45,40,-74,65,21,-58,78,5,-36,86,-7,-9,86,-12,22,92,-29,44,91,-51,34,76,-35,15,49,-20,9,19,-20,24,-13,-13,18,-45,-20,9,-75,-17,-3,-96,-1,-20,-125,9,-14,-151,7,-3,-128,17,16,-128,16,44,-122,9,74,-118,-11,93,-122,-36,100,-128,-38,129,-134,-13,140,-133,9,123,-123,29,100,-109,47,80,-94,48,51,-75,48,24,-58,64,2,-47,82,-21,-34,100,-44,-13,109,-66,11,96,-84,36,80,-99,58,63,-114,81,43,-126,100,21,-134,113,-4,-130,115,-28,-112,110,-47,-90,97,-59,-63,79,-63,-36,63,-66,-6,53,-51,20,50,-24,34,47,5,33,42,36,32,45,67,32,52,96,28,55,127,24,58,158,18,56,186,12,54,204,7,49,215,2,41,226,0,38,253,0,38,264,0]];
+const Cable3D=(()=>{
+const cv=$('gl'),hero=$('hero');let gl;if(self.NO3D)return null;
+try{gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false})}catch(e){}
+if(!gl)return null;
+const VS=`attribute vec3 p,n,c,t;attribute vec4 a;attribute vec2 l;uniform vec2 res;uniform vec3 mid;uniform vec2 rot;uniform float u[10];varying vec3 vn,vc,vt;varying vec4 vi;varying vec2 vl;varying float vg;
+vec3 turn(vec3 q,float A,float B){q=vec3(q.x*cos(A)+q.z*sin(A),q.y,q.z*cos(A)-q.x*sin(A));return vec3(q.x,q.y*cos(B)-q.z*sin(B),q.z*cos(B)+q.y*sin(B));}
+void main(){vec3 q=p-vec3(mid.xy,0.);vec2 m=q.xy/mid.z;float w=a.x>.5?(1.-smoothstep(105.,250.,m.y))*(1.-smoothstep(230.,560.,m.x)):0.;
+float g=0.;if(a.z>-.5&&a.z<5.){int id=int(a.z+.5);for(int i=0;i<10;i++){if(i==id||i==id+5){float d=(a.y-u[i])/.013;g+=exp(-d*d);}}}
+q+=n*g*2.4*mid.z;q=turn(q,rot.x*w,rot.y*w);vn=turn(n,rot.x*w,rot.y*w);vt=turn(t,rot.x*w,rot.y*w);
+float D=1500.;vec2 s=mid.xy+q.xy*D/(D-q.z);vc=c;vi=vec4(a.z,a.x*w,q.z/mid.z,a.w);vl=vec2(l.x/mid.z,l.y);vg=min(g,1.);
+gl_Position=vec4(s.x/res.x*2.-1.,1.-s.y/res.y*2.,-q.z/900.,1.);}`;
+/* five skins: 0 smooth rubber with printed marks, 1 ribbed hose, 2 woven sleeve, 3 spiral wrap, 4 textile with a white fleck; 6 plastic, 7 metal */
+const FS=`precision highp float;varying vec3 vn,vc,vt;varying vec4 vi;varying vec2 vl;varying float vg;
+void main(){vec3 n=normalize(vn),T=normalize(vt),Bi=normalize(cross(T,n));float id=floor(vi.x+.5),L=vl.x,A=vl.y,gloss=.3,sharp=26.;vec3 c=vc;
+if(id<.5){float m=mod(L,92.);float k=step(m,30.)*step(.5,fract(m/5.))*smoothstep(.07,.05,abs(A-.62));c=mix(c,vec3(1.,.93,.88),k*.85);gloss=.55;sharp=38.;}
+else if(id<1.5){float f=L*6.2832/6.6;n=normalize(n+T*sin(f)*.62);c*=.86+.3*smoothstep(-.7,.6,cos(f));gloss=.42;}
+else if(id<2.5){float x=A*8.,y=L/8.5;vec2 k=fract(vec2(x+y,x-y));float o=step(.5,fract((floor(x+y)+floor(x-y))*.5));vec2 h=k-.5;float e=o>.5?h.x:h.y;n=normalize(n+(T*(o>.5?1.:-1.)+Bi)*e*.75);c*=(.72+.55*(1.-abs(e)*2.))*mix(.8,1.08,o);gloss=.1;sharp=12.;}
+else if(id<3.5){float k=fract(L/27.+A);float band=smoothstep(.0,.05,k)*smoothstep(.3,.25,k);float e=(smoothstep(.0,.05,k)-smoothstep(.05,.1,k))-(smoothstep(.2,.25,k)-smoothstep(.25,.3,k));n=normalize(n-T*e*.5);c=mix(c*.86,vec3(.93,.97,1.),band);gloss=.5;sharp=34.;}
+else if(id<4.5){float x=A*10.,y=L/5.2;float ch=mod(floor(x)+floor(y),2.);vec2 h=fract(vec2(x,y))-.5;n=normalize(n+(Bi*h.x+T*h.y)*.7);c*=.84+.32*ch;float fl=step(.5,ch)*step(2.5,mod(floor(y)+floor(x)*3.,5.))*step(.5,mod(floor(x),2.));c=mix(c,vec3(1.),fl*.8);gloss=.08;sharp=10.;}
+else if(id<6.5){gloss=.45;sharp=30.;}
+else{gloss=1.1;sharp=22.;float r=.5+.5*sin(n.y*7.+n.x*3.);c*=.6+.65*r;}
+vec3 K=normalize(vec3(-.45,-.75,.62));float d=dot(n,K),sh=mix(.2,1.12,smoothstep(-.35,.95,d));
+sh*=mix(.42,1.,smoothstep(-.05,.72,n.z));sh+=.16*max(dot(n,normalize(vec3(.8,.5,.3))),0.);
+float sd=mix(1.,.36,vi.w*clamp(.35+d,0.,1.));sh*=sd;
+float hi=pow(max(dot(n,normalize(K+vec3(0.,0.,1.))),0.),sharp)*gloss*sd;
+float deep=mix(1.,mix(.34,1.,smoothstep(-150.,80.,vi.z)),vi.y);
+vec3 col=c*sh+hi;col=mix(vec3(.078,.071,.086),col,deep);col=mix(col,vec3(1.),vg*.8);gl_FragColor=vec4(col,1.);}`;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();try{gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr))}catch(e){console.warn(e);return null}
+gl.useProgram(pr);const U=n=>gl.getUniformLocation(pr,n),uRes=U('res'),uMid=U('mid'),uRot=U('rot'),uP=U('u[0]'),vb=gl.createBuffer(),ib=gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+[['p',3,0],['n',3,12],['c',3,24],['a',4,36],['l',2,52],['t',3,60]].forEach(([k,n,o])=>{const l=gl.getAttribLocation(pr,k);if(l<0)return;gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,72,o)});
+gl.enable(gl.DEPTH_TEST);
+let V,I,count=0,W,HH,mid=[0,0,1];const pulse=new Float32Array(10).fill(-9),SD=14,Q=SD+1;
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+/* a tube along points [x,y,z,inBall,shade]; rad/cols may change along it (plugs); flat squeezes it. The frame is carried along, so it never twists */
+function tube(P,r,col,id,o={}){
+ const n=P.length,b0=V.length/18;let len=[0];for(let i=1;i<n;i++)len.push(len[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]));
+ let N=null,R=0;const T0=len[n-1]||1;
+ const ring=(p,rr,t,s,L,c,k,face)=>{const B=[t[1]*N[2]-t[2]*N[1],t[2]*N[0]-t[0]*N[2],t[0]*N[1]-t[1]*N[0]],f=o.flat||1;for(let j=0;j<Q;j++){const a=j/SD*Math.PI*2,x=Math.cos(a),y=Math.sin(a),m=[0,1,2].map(e=>N[e]*x+B[e]*y*f),g=face||[0,1,2].map(e=>N[e]*x*f+B[e]*y),h=Math.hypot(...g)||1;V.push(p[0]+m[0]*rr,p[1]+m[1]*rr,p[2]+m[2]*rr,g[0]/h,g[1]/h,g[2]/h,c[0],c[1],c[2],p[3]||0,s,k,p[4]||0,L,j/SD,t[0],t[1],t[2])}R++};
+ for(let i=0;i<n;i++){const a=o.rad?P[0]:P[Math.max(0,i-1)],b=o.rad?P[n-1]:P[Math.min(n-1,i+1)];let t=[b[0]-a[0],b[1]-a[1],b[2]-a[2]];const l=Math.hypot(...t)||1;t=t.map(x=>x/l);
+  if(!N)N=Math.abs(t[2])<.9?[0,0,1]:[1,0,0];const d=N[0]*t[0]+N[1]*t[1]+N[2]*t[2];N=N.map((x,e)=>x-d*t[e]);const m=Math.hypot(...N);N=N.map(x=>x/m);
+  ring(P[i],o.rad?o.rad[i]:r,t,len[i]/T0,len[i],o.cols?o.cols[i]:col,o.ids?o.ids[i]:id,o.face&&o.face[i]?t.map(x=>x*o.face[i]):0)}
+ for(let i=0;i<R-1;i++)for(let j=0;j<SD;j++){const a=b0+i*Q+j,b=a+1;I.push(a,b,a+Q,b,b+Q,a+Q)}
+}
+/* turned part: list of [length, radius, colour, material]; every step gets its own flat shoulder */
+function lathe(at,parts,flat){const P=[],rad=[],cols=[],ids=[],face=[];let x=0,pr=0;const put=(d,r,c,m,f)=>{P.push(at(d,0));rad.push(r);cols.push(c);ids.push(m);face.push(f)};
+ parts.forEach(([l,r,c,m,r2])=>{put(x,pr,c,m,r>pr?-1:1);put(x,r,c,m,r>pr?-1:1);put(x+.01,r,c,m,0);x+=l;put(x,r2??r,c,m,0);pr=r2??r});const q=parts[parts.length-1];put(x+.01,pr,q[2],q[3],1);put(x+.02,0,q[2],q[3],1);
+ tube(P,0,0,0,{rad,cols,ids,face,flat})}
+/* five different real plugs */
+function plug(i,at,r,c,z){const dk=c.map(x=>x*.55),wh=[.95,.95,.97],bk=[.3,.28,.34],st=[.86,.87,.92],gd=[1,.8,.42],G=[];for(let j=0;j<4;j++)G.push([1.5*z,r*1.3,dk,6],[1.2*z,r*1.02,dk,6]);
+ if(i==0)lathe(at,[...G,[15*z,r*1.42,wh,6],[2*z,r*1.15,wh,6],[6*z,r*.5,gd,7],[1.2*z,r*.5,bk,6],[3*z,r*.5,gd,7],[1.2*z,r*.5,bk,6],[4*z,r*.55,gd,7,r*.2]]);
+ if(i==1){lathe(at,[...G,[15*z,r*1.5,bk,6]],.62);lathe((a,b)=>at(a+25.5*z,b),[[12*z,r*1.05,st,7]],.42)}
+ if(i==2){lathe(at,[...G,[11*z,r*1.38,c,6],[2*z,r*1.5,gd,7],[7*z,r*1.32,gd,7]]);lathe((a,b)=>at(a+30*z,b),[[8*z,r*.36,st,7,r*.24]])}
+ if(i==3)lathe(at,[...G,[15*z,r*1.36,bk,6],[1.6*z,r*1.2,c,6],[12*z,r*.78,st,7],[.4*z,r*.5,[.12,.1,.13],6]]);
+ if(i==4){lathe(at,[...G,[13*z,r*1.5,wh,6],[3*z,r*1.5,wh,6,r*1.2]]);[-.62,.62].forEach(e=>lathe((a,b)=>at(a+26*z,b+e*r),[[11*z,r*.24,gd,7]]))}}
+function set(o){ /* o: w,k,cx,cy,H,cols,paths(SVG path elements),plug(i)->{x,y,h,z}: where the plug starts, sideways or not, size */
+ W=hero.clientWidth;HH=Math.round(o.H);const r=Math.min(devicePixelRatio||1,2);cv.width=W*r;cv.height=HH*r;cv.style.height=HH+'px';gl.viewport(0,0,cv.width,cv.height);
+ mid=[o.cx,o.cy,o.k];V=[];I=[];
+ /* how much of the lamp each spot of the tangle loses to the cables in front of it */
+ const all=[];KNOT.forEach((c,i)=>{for(let j=0;j<c.length;j+=3)all.push([c[j],c[j+1],c[j+2],i,j/3])});const K0=[-.42,-.7,.58],SH=KNOT.map(c=>new Float32Array(c.length/3));
+ all.forEach(a=>{let s=0;if(a[0]<420&&a[1]<240)for(const b of all){const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],f=d[0]*K0[0]+d[1]*K0[1]+d[2]*K0[2];if(f<12||f>130||(a[3]==b[3]&&Math.abs(a[4]-b[4])<3))continue;const q=Math.sqrt(Math.max(0,d[0]*d[0]+d[1]*d[1]+d[2]*d[2]-f*f));if(q<22)s=Math.max(s,(1-q/22)*(1-f/170))}SH[a[3]][a[4]]=Math.min(1,s*1.5)});
+ KNOT.forEach((c,i)=>{const P=[],K=[];for(let j=0;j<c.length;j+=3)K.push([o.cx+c[j]*o.k,o.cy+c[j+1]*o.k,c[j+2]*o.k,1,SH[i][j/3]]);
+  for(let j=0;j<K.length-1;j++){const a=K[j-1]||K[j],b=K[j],d=K[j+1],e=K[j+2]||d;for(let h=0;h<3;h++){const t=h/3,t2=t*t,t3=t2*t;P.push([0,1,2].map(x=>.5*(2*b[x]+(d[x]-a[x])*t+(2*a[x]-5*b[x]+4*d[x]-e[x])*t2+(3*b[x]-a[x]-3*d[x]+e[x])*t3)).concat(1,b[4]+(d[4]-b[4])*t))}}
+  P.push(K[K.length-1]);const jn=P.length;const pa=o.paths[i],g=o.plug(i),L=pa.getTotalLength()-g.cut,y0=o.cy+266*o.k;let on=0;for(let s=0;s<L;s+=7){const q=pa.getPointAtLength(s);if(!on&&q.y<y0)continue;on=1;P.push([q.x,q.y,0,0,0])}
+  const q=pa.getPointAtLength(L);P.push([q.x,q.y,0,0,0]);
+  /* a stiff cable has no corner where the tangle hands over to the ribbon */
+  const f0=Math.max(2,jn-26),f1=Math.min(P.length-3,jn+22);for(let n=0;n<46;n++){let u=P[f0-1];for(let j=f0;j<f1;j++){const c0=P[j],nx=P[j+1],m=[0,1,2].map(x=>(u[x]+2*c0[x]+nx[x])/4),e=Math.min(1,(j-f0+1)/9,(f1-j)/9);u=c0;P[j]=m.map((x,i)=>c0[i]+(x-c0[i])*e).concat(c0[3],c0[4])}}
+  const col=rgb(o.cols[i]);tube(P,o.w/2,col,i);
+  plug(i,(a,b)=>g.h?[q.x+a,q.y+b,0,0,0]:[q.x+b,q.y+a,0,0,0],o.w/2,col,g.z)});
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);count=I.length;if(V.length/18>65535)console.warn('too many points');draw();
+}
+let yaw=calm?0:-1.5,pit=calm?0:.35,ty=0,tp=0,see=true,run=0,t0=performance.now();
+function draw(){if(!count)return;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(uRes,W,HH);gl.uniform3f(uMid,...mid);gl.uniform2f(uRot,yaw,pit);gl.uniform1fv(uP,pulse);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0)}
+const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;let last=0,busy=0;
+function frame(t){const dt=Math.min(.05,(t-last)/1000||.016);last=t;const sway=mouse?Math.sin((t-t0)/2600)*.13:0,e=1-Math.exp(-dt*3.6);yaw+=(ty+sway-yaw)*e;pit+=(tp-pit)*e;draw();
+ if(see&&!document.hidden&&(mouse||busy||Math.abs(ty-yaw)+Math.abs(tp-pit)>.002))requestAnimationFrame(frame);else run=0}
+const wake=()=>{if(!calm&&!run&&see){run=1;last=performance.now();requestAnimationFrame(frame)}};
+if(!calm){
+ if(mouse)addEventListener('pointermove',e=>{ty=(e.clientX/innerWidth-.5)*1.5;tp=-(e.clientY/innerHeight-.5)*.8;wake()},{passive:true});
+ else addEventListener('scroll',()=>{ty=Math.min(1,scrollY/700)*1.1;wake()},{passive:true});
+ new IntersectionObserver(e=>{see=e[0].isIntersecting;wake()}).observe(cv);document.addEventListener('visibilitychange',wake);
+}
+/* a lead travels through the cable as a bright bulge */
+async function send(copies,ms){if(calm)return;busy++;wake();const n=Math.min(copies,10),s=performance.now(),gap=130;
+ await new Promise(r=>{const f=t=>{let all=true;for(let i=0;i<n;i++){const u=(t-s-i*gap)/ms;pulse[(i+1)%5+(i>4?5:0)]=u<0?-9:u>1.03?-9:.17+.85*u;if(u<=1)all=false}all?r():requestAnimationFrame(f)};requestAnimationFrame(f)});busy--}
+return{set,send,wake};
+})();
+
+/* ---- hero: tangled cables, one ribbon, one working workflow ---- */
+{
+const COL=['#ff5b3e','#ffc83d','#38d39f','#5aa9ff','#ff8fc7'];
+/* each piece of cable: [colour, path]; later pieces lie on top */
+const TANGLE=[[0,"M1100 -60C994 -55 647 -23 462 -30"],[1,"M1100 150C994 138 665 98 462 75"],[2,"M1100 -430C720 -345 440 -232 297 -150"],[3,"M1100 -250C994 -229 665 -151 462 -125"],[4,"M1100 320C994 293 671 220 462 160"],[1,"M-119 13C-197 -20 -58 -120 -8 -121"],[4,"M-133 37C-124 67 80 116 117 98"],[4,"M92 -70C42 -88 -182 -33 -181 -10"],[1,"M-8 -121C42 -123 185 -35 182 3"],[0,"M-188 -24C-178 -59 42 -141 63 -108"],[4,"M27 143C63 136 92 -65 65 -83"],[2,"M-78 -105C-108 -87 -78 47 -65 94"],[2,"M19 -77C-39 -85 -175 -46 -178 -11"],[1,"M-152 -51C-134 -84 58 -120 79 -91"],[2,"M-2 131C47 131 127 26 115 -13"],[4,"M117 98C155 80 142 -52 92 -70"],[1,"M462 75C259 52 -40 46 -119 13"],[4,"M462 160C253 100 -81 -36 -154 -39"],[1,"M-26 124C-61 131 -134 -59 -135 -50"],[1,"M79 -91C100 -61 10 117 -26 124"],[0,"M-10 -103C-54 -95 209 -19 193 15"],[2,"M115 -13C102 -53 -48 -123 -78 -105"],[0,"M-116 -58C-81 -74 94 -28 114 -2"],[0,"M462 -30C277 -37 35 -110 -10 -103"],[3,"M-37 -111C-5 -134 128 -77 139 -29"],[4,"M-154 -39C-226 -41 -10 150 27 143"],[3,"M123 48C117 82 -25 134 -52 107"],[2,"M-178 -11C-182 24 -50 132 -2 131"],[3,"M462 -125C259 -99 -62 -119 -119 -92"],[1,"M182 3C179 40 30 113 -26 104"],[2,"M-113 63C-134 94 152 58 174 35"],[2,"M174 35C196 12 78 -69 19 -77"],[0,"M2 100C-48 97 -198 10 -188 -24"],[3,"M-119 -92C-176 -64 112 7 121 40"],[1,"M-26 104C-82 95 -170 -19 -152 -51"],[3,"M-16 -94C16 -104 129 15 123 48"],[0,"M114 -2C134 24 52 104 2 100"],[4,"M-181 -10C-180 14 58 40 98 71"],[3,"M121 40C129 74 -47 132 -70 110"],[0,"M193 15C178 48 -49 112 -101 99"],[2,"M297 -150C223 -89 -93 32 -113 63"],[4,"M65 -83C38 -100 -142 7 -133 37"],[0,"M-101 99C-152 87 -152 -41 -116 -58"],[3,"M-52 107C-79 81 -69 -88 -37 -111"],[3,"M-70 110C-93 88 -49 -84 -16 -94"],[0,"M63 -108C84 -74 -44 118 -61 175"],[1,"M-135 -50C-135 -42 -50 127 -30 175"],[2,"M-65 94C-52 141 -11 151 0 175"],[3,"M139 -29C150 18 50 131 30 175"],[4,"M98 71C139 102 71 148 61 175"],[0,"M-61 175C-78 232 -42 221 -38 236"],[1,"M-30 175C-11 223 -21 221 -19 236"],[2,"M0 175C11 199 0 221 0 236"],[3,"M30 175C10 219 21 221 19 236"],[4,"M61 175C51 202 42 221 38 236"],[0,"M-38 236C-34 251 -38 255 -38 264"],[1,"M-19 236C-17 251 -19 255 -19 264"],[2,"M0 236C0 251 0 255 0 264"],[3,"M19 236C17 251 19 255 19 264"],[4,"M38 236C34 251 38 255 38 264"]];
+const NODES=[['New lead','in'],['Has an email?','if'],['Save the lead','tb'],['Look for doubles','tb'],['First time?','if'],['AI reads the lead','ai'],['Check the answer','cd'],['Answer OK?','if'],['Ask a person','ml'],['Approved?','if'],['Send the reply','ml'],['Mark as answered','tb']];
+const ICON={in:'M1-11L-7 2H0L-1 11L7-2H0Z',if:'M-11 0H-3C2 0 1-7 7-7H10M-3 0C2 0 1 7 7 7H10M7-10L10-7L7-4M7 4L10 7L7 10',tb:'M-10-8H10V8H-10ZM-10-2H10M-2-8V8',ai:'M0-11L3-3L11 0L3 3L0 11L-3 3L-11 0L-3-3Z',cd:'M-4-9C-8-9-6-1-10 0C-6 1-8 9-4 9M4-9C8-9 6-1 10 0C6 1 8 9 4 9',ml:'M-11-8H11V8H-11ZM-11-7L0 2L11-7'};
+const DRAFT='Hi Maya, thanks for writing. Yes, we can take over your ads from February. Could you send me the link to your current campaign, so I can prepare a short plan for you?';
+/* what really happened in the test run: where it went, and the reason the person was given */
+const CASES=[
+ {id:'off',chip:'Switch the AI off',err:5,say:'The AI is down. Nothing was sent, and a person knows why.',why:'a step failed: Service unavailable',n:[1,0,0,1]},
+ {id:'ten',chip:'Send one lead 10 times at once',copies:10,yes:1,say:'Ten copies came in. One reply went out.',n:[10,1,1,0]},
+ {id:'big',chip:'Make the AI score 860 out of 100',err:7,bad:6,say:'That score is impossible. Nothing was sent, and a person knows why.',why:'score is not 0 to 100',n:[1,0,0,1]},
+ {id:'gap',chip:'Leave a [placeholder] in the reply',err:7,bad:6,say:'The gap was caught before the lead could see it.',why:'reply still has a placeholder',n:[1,0,0,1]},
+ {id:'fmt',chip:'Make the AI ignore the format',err:5,say:'The answer had the wrong shape. Nothing was sent, and a person knows why.',why:"a step failed: Model output doesn't fit required format",n:[1,0,0,1]},
+ {id:'nomail',chip:'Send a lead with no email',err:1,say:'There is nobody to reply to, so a person got the lead.',why:'no email address on the lead',n:[1,0,0,1]},
+ {id:'bounce',chip:'Make the mail server refuse',yes:1,err:10,say:'The mail server refused the reply, so a person was told.',why:"a step failed: Can't send mail - all recipients were rejected: 550 mailbox refused",n:[1,1,0,1]},
+ {id:'mute',chip:'Never answer the approval',stop:8,say:'Nobody said yes, so nothing was sent.',n:[1,1,0,0]},
+ {id:'good',chip:'Send a normal lead and decide yourself',ask:1,say:'The AI wrote a reply. It waits for you.',n:[1,1,0,0]}];
+const NS='http://www.w3.org/2000/svg',svg=$('wire'),hero=$('hero'),say=$('say'),count=$('count'),card=$('card'),chips=$('chips');
+const el=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+let P=[],H,small,S,nd=[],hn,ribbon=[],over,token=0,last=null;
+
+/* polyline with rounded corners */
+function bend(pts,r){let d='M'+pts[0];for(let i=1;i<pts.length-1;i++){const [a,b,c]=[pts[i-1],pts[i],pts[i+1]],q=(m,n)=>{const l=Math.hypot(n[0]-m[0],n[1]-m[1]),k=Math.min(r,l/2)/l;return[m[0]+(n[0]-m[0])*k,m[1]+(n[1]-m[1])*k]};d+='L'+q(b,a)+'Q'+b+' '+q(b,c)}return d+'L'+pts[pts.length-1]}
+
+function layout(){
+ const W=hero.clientWidth,T=hero.getBoundingClientRect().top,box=$('space').parentNode.getBoundingClientRect(),gx=box.left,cw=box.width;
+ const top=e=>e.getBoundingClientRect().top-T;
+ small=innerWidth<1080;svg.textContent='';nd=[];ribbon=[];P=[];
+ const g1=el('g',{}),gw=el('g',{}),gr=el('g',{});over=el('g',{});const gn=el('g',{});
+ let k,pitch,w,cx,cy,x0,y0;const G=typeof Cable3D==='undefined'?null:Cable3D,wide=W>=600||!!G,sp=wide?1:.86;
+ if(small){
+  const cols=W<600?3:4,rows=12/cols,rh=W<600?104:118;S=W<400?50:W<600?56:66;$('space').style.height=(rows*rh+150)+'px';
+  const sy=top($('space')),pad=S/2+20;y0=sy+34;x0=gx+pad;
+  for(let i=0;i<12;i++){const r=i/cols|0,c=i%cols,q=r%2?cols-1-c:c;P.push([x0+q*(cw-2*pad)/(cols-1),y0+r*rh])}
+  H=[gx+cw/2,y0+rows*rh+6];
+  k=Math.min(.68,W/640);k=Math.max(.56,k);pitch=19*k;w=15*k;cx=W*.6;cy=top($('tang'))+130;
+  const ey=cy+256*k,R=Math.min(30+2*pitch,(y0-S/2-26-ey)/2),run=ey+R-6;if(wide)for(let i=0;i<5;i++){const o=(i-2)*pitch,r=R+o,q=R-o;ribbon.push(`M${cx+o} ${ey}V${run-R}A${r} ${r} 0 0 1 ${cx-R} ${run+o}H${x0+R}A${q} ${q} 0 0 0 ${x0+o} ${run+R}V${y0-S/2-(G?20:12)}`)}else for(let i=0;i<5;i++){const a=cx+(i-2)*pitch,b=x0+(i-2)*pitch*.86,y=y0-S/2-(G?20:12);ribbon.push(`M${a} ${ey}C${a} ${ey+(y-ey)*.62} ${b} ${ey+(y-ey)*.4} ${b} ${y}`)}
+ }else{
+  S=58;k=.9;pitch=19*k;w=15*k;$('space').style.height='318px';
+  const run=top($('space'))+70;y0=run+132;const R=52+2*pitch,vx=W*.775;cx=vx;cy=run-R-262*k;
+  x0=gx+176;const x1=gx+cw-46;for(let i=0;i<12;i++)P.push([x0+i*(x1-x0)/11,y0]);
+  H=[card.getBoundingClientRect().left+S/2,y0+148];
+  const mid=(run+y0)/2,r0=(y0-run)/2,tx=gx+r0+2*pitch+4;
+  for(let i=0;i<5;i++){const o=(i-2)*pitch,r=R+o,ry=run+o,q=r0-o;ribbon.push(`M${vx+o} ${cy+258*k}V${run-R}A${r} ${r} 0 0 1 ${vx-R} ${ry}H${tx}A${q} ${q} 0 0 0 ${tx} ${ry+2*q}H${x0-S/2-30}`)}
+ }
+ /* ribbon first, tangle over its start */
+ if(G){const paths=ribbon.map(d=>el('path',{d,fill:'none'},g1));G.set({w,k,cx,cy,H:y0+S/2+40,cols:COL,paths,plug:()=>small?{cut:10,z:.62,h:0}:{cut:13,z:1,h:1}})}
+ else{
+ ribbon.forEach((d,i)=>el('path',{d,fill:'none',stroke:COL[i],'stroke-width':w},g1));
+ const tg=el('g',{transform:`translate(${cx} ${cy}) scale(${k})`},g1);
+ TANGLE.forEach(([c,d])=>{el('path',{d,fill:'none',stroke:'#141216','stroke-width':24},tg);el('path',{d,fill:'none',stroke:COL[c],'stroke-width':15,'stroke-linecap':'round'},tg)});
+ /* plugs */
+ for(let i=0;i<5;i++){const b=(i-2)*pitch;if(small){const x=x0+b*sp,y=y0-S/2-14;el('rect',{x:x-w*.5-.5,y:y-8,width:w+1,height:13,rx:2.5,fill:'#fff'},g1);el('rect',{x:x-2.6,y:y+4,width:1.8,height:9,fill:'#c9c6cf'},g1);el('rect',{x:x+.9,y:y+4,width:1.8,height:9,fill:'#c9c6cf'},g1)}
+  else{const x=x0-S/2-32,y=y0+b;el('rect',{x,y:y-w/2-.5,width:20,height:w+1,rx:3.5,fill:'#fff'},g1);el('rect',{x:x+20,y:y-4,width:13,height:2.4,fill:'#c9c6cf'},g1);el('rect',{x:x+20,y:y+1.8,width:13,height:2.4,fill:'#c9c6cf'},g1)}}
+ }
+ /* wires */
+ for(let i=0;i<11;i++)el('path',{d:edge(i),class:'base'},gw);
+ if(!small)[1,5,7,10].forEach(i=>el('path',{d:err(i),class:'base err'},gw));
+ const box2=(x,y,h,ic,sw=S)=>{const g=el('g',{class:'nd'},gn);el('rect',{x:x-sw/2,y:y-h/2,width:sw,height:h,rx:13},g);el('path',{d:ICON[ic],class:'ic',transform:`translate(${x} ${y}) scale(${S/50})`},g);return g};
+ const lab=(x,y,t,fs,anchor)=>{const e=el('text',{x,y,'text-anchor':anchor||'middle','font-size':fs},gn);t.forEach((l,j)=>{const s=document.createElementNS(NS,'tspan');s.setAttribute('x',x);if(j)s.setAttribute('dy','1.12em');s.textContent=l;e.appendChild(s)})};
+ const cut=t=>{const a=t.split(' ');return a.length<2?[t]:a.length==2?a:a[0].length+a[1].length<9?[a[0]+' '+a[1],a.slice(2).join(' ')]:[a[0],a.slice(1).join(' ')]};
+ NODES.forEach(([t,ic],i)=>{const h=!small&&!i?S+38:S;nd.push(box2(P[i][0],P[i][1],h,ic,small&&!i&&G?S+22:S));lab(P[i][0],P[i][1]+h/2+18,cut(t),14.5)});
+ hn=box2(H[0],H[1],S,'ml');if(small)lab(H[0],H[1]+S/2+20,['Hand to a person'],15);else lab(H[0]+S/2+16,H[1]+6,['Hand to a person'],17,'start');
+}
+function edge(i){const a=P[i],b=P[i+1],h=S/2;if(a[1]===b[1]){const s=b[0]>a[0]?1:-1;return`M${a[0]+s*h} ${a[1]}H${b[0]-s*h}`}
+ const s=a[0]>hero.clientWidth/2?1:-1,x=a[0]+s*h;return`M${x} ${a[1]}C${x+s*30} ${a[1]} ${x+s*30} ${b[1]} ${x} ${b[1]}`}
+function err(i){const a=P[i],h=S/2;if(small){const s=a[0]<hero.clientWidth/2?-1:1,x=a[0]+s*h,e=s<0?10:hero.clientWidth-10;return bend([[x,a[1]+10],[e,a[1]+10],[e,H[1]],[H[0]+s*h,H[1]]],14)}
+ const m=a[0]+(P[1][0]-P[0][0])/2,y=a[1]+92;return bend([[a[0]+h,a[1]+14],[m,a[1]+14],[m,y],[H[0],y],[H[0],H[1]-h]],14)}
+
+async function go(d,col,my,ms=230,dots=1){
+ const p=el('path',{d,class:'act',stroke:col},over),L=p.getTotalLength();if(calm)return;
+ p.style.strokeDasharray=L+' '+(L+9);p.style.strokeDashoffset=L;
+ const p0=p.getPointAtLength(0),cs=Array.from({length:dots},()=>el('circle',{r:7,cx:p0.x,cy:p0.y,fill:'#fff'},over)),t0=performance.now(),gap=dots>1?.06:0,tot=ms*(1+gap*(dots-1));
+ await new Promise(res=>{const f=t=>{if(my!==token)return res();const u=(t-t0)/ms;let lead=0;cs.forEach((c,j)=>{const v=Math.min(1,Math.max(0,u-j*gap)),q=p.getPointAtLength(L*v);c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);if(!j)lead=v});p.style.strokeDashoffset=L*(1-lead);t-t0<tot?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+ cs.forEach(c=>c.remove());
+}
+const mark=(i,c)=>{(i==='h'?hn:nd[i]).setAttribute('class','nd '+c)};
+function clear(){over.textContent='';nd.forEach((_,i)=>mark(i,''));mark('h','')}
+function tell(s){say.textContent=s}
+function tally(n){count.innerHTML=['Leads in','Approvals asked','Replies sent','Handed to a person'].map((t,i)=>`<span>${t} <b>${n[i]}</b></span>`).join('')}
+function mail(subject,body){card.hidden=false;card.innerHTML=`<p class="sj">${subject}</p>${body}`}
+const OK='#38d39f',BAD='#ff5b3e',SUN='#ffc83d';
+
+async function play(c,quick){
+ const my=++token,live=()=>my===token;last=c;clear();card.hidden=true;
+ [...chips.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===c.id));
+ if(!quick)tell('Running');tally([c.copies||1,0,0,0]);
+ const ms=quick?0:null;
+ const step=async(d,col,t,n)=>{if(quick){el('path',{d,class:'act',stroke:col},over)}else await go(d,col,my,t,n)};
+ if(!quick){const G=typeof Cable3D==='undefined'?null:Cable3D;if(G)await G.send(c.copies||1,small?1100:1500);else await go(ribbon[1],'#fff',my,small?420:900,c.copies||1)}if(!live())return;over.textContent='';
+ const end=c.err??c.stop??11;let i=0;
+ for(;;i++){
+  if(c.copies&&i>4&&i<6&&!quick)tell('Nine copies stopped at “First time?”');
+  if(i===c.err)break;
+  if(i===8&&c.stop===8){mark(8,'wait');mail('Approve this reply to Maya?',`<p>${DRAFT}</p><p class="why">The wait ran out. Nobody pressed a button.</p>`);break}
+  if(i===8&&c.ask){mark(8,'wait');tell(c.say);tally(c.n);ask(my);done(c);return}
+  mark(i,'ok');if(i===8)tally([c.n[0],1,0,0]);
+  if(i===11)break;
+  await step(edge(i),OK,i===5?420:190,c.copies&&i<4?c.copies:1);if(!live())return;
+  if(i===8&&c.yes&&!quick){tell('A person approved the reply.');await wait(500);if(!live())return}
+ }
+ if(c.err!=null){mark(c.err,c.bad?'ok':'bad');if(c.bad)mark(c.bad,'bad');await step(err(c.err),BAD,650);if(!live())return;mark('h','bad');
+  mail('Needs you: Maya',`<p>The workflow stopped and sent nothing to the lead.</p><p class="why">Reason: ${c.why}</p>`)}
+ else if(i===11)mail('Your ads from February',`<p>${DRAFT}</p>`),card.querySelector('.sj').textContent='Reply sent to Maya, once';
+ tell(c.say);tally(c.n);done(c);
+}
+function ask(my){
+ mail('Approve this reply to Maya?',`<p>${DRAFT}</p><div class="btns"><button class="btn out" type="button">Do not send</button><button class="btn main" type="button">Send it</button></div>`);
+ const [no,yes]=card.querySelectorAll('button');
+ no.onclick=async()=>{mark(8,'ok');mail('Reply to Maya',`<p class="why">Not sent.</p>`);await go(edge(8),SUN,my);if(my!==token)return;mark(9,'wait');tell('You said no, so nothing was sent.')};
+ yes.onclick=async()=>{mail('Reply to Maya','<p class="why">Sending.</p>');for(let i=8;i<12;i++){mark(i,'ok');if(i<11)await go(edge(i),OK,my);if(my!==token)return}mail('Reply sent to Maya',`<p>${DRAFT}</p>`);tell('Sent, because you said yes.');tally([1,1,1,0])};
+}
+function done(c){const b=chips.querySelector(`[data-id=${c.id}]`);if(b)b.classList.add('done')}
+/* the first thing a visitor sees is the whole job done right, then the same job with the AI down */
+const FULL={id:'full',yes:1,say:'All 12 steps ran. One reply went out.',n:[1,1,1,0]};
+async function show(){await play(FULL);if(calm||last!==FULL)return;await wait(3200);if(last===FULL&&!card.hidden)play(CASES[0])}
+
+CASES.forEach(c=>{const b=document.createElement('button');b.type='button';b.dataset.id=c.id;b.textContent=c.chip;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{play(c);if(small){const y=$('space').getBoundingClientRect().top-90;if(y<-40||y>innerHeight*.5)scrollBy({top:y,behavior:calm?'auto':'smooth'})}};chips.appendChild(b)});
+tally([0,0,0,0]);layout();
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;layout();if(last)play(last,true)});
+/* text above the board can still change height (fonts), so follow it */
+let at=0;new ResizeObserver(()=>{const y=Math.round($('space').getBoundingClientRect().top-hero.getBoundingClientRect().top);if(y!==at){at=y;layout();if(last)play(last,true)}}).observe(hero.querySelector('h1').parentNode);
+/* one run by itself, once the board is in view */
+const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();setTimeout(()=>{if(!last)show()},calm?0:900)}},{threshold:.35});io.observe($('space'));
+}
+
+</script>
+<script src="./nav.js" defer></script>
+</body>
+</html>
